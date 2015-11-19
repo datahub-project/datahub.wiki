@@ -57,7 +57,7 @@ to
 
 Clone the [WhereHows][wherehows] source code
 ```
-git clone (path of github)
+git clone https://github.com/linkedin/WhereHows.git
 ```
 
 ### Download Third party jar files
