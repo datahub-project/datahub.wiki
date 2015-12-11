@@ -17,7 +17,7 @@ Currently, we support metadata collections over a few widely used systems, here 
 |Lineage|Azkaban|AZKABAN_LINEAGE_METADATA_ETL|multi instance|
 
 <a name="step-by-step">
-# Step by step instruction
+# Step by Step Instruction
 
 #### 1. Add the Application/Database
 
@@ -35,7 +35,7 @@ Submit a scheduled metadata collection ETL job using the API:
 - [Add a new etl job](Backend-API#etl-job-post)
 
 <a name="job-config">
-# Connection & runtime environment configurations
+# Connection & Runtime Environment Configurations
 ## Hadoop Dataset Metadata ETL
 Collect dataset metadata from hadoop.
 Not in real production environment, the machine that used to run this ETL job is usally different from the machine that is gateway to hadoop. So we need to copy the runnable jar file to remote machine, execute remotely and copy back the result.
