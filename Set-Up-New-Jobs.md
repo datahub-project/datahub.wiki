@@ -180,7 +180,7 @@ List of properties required for the ETL process:
 
 
 <a name="content-config">
-# Content related configuration
+# Content Related Configuration
 The ETL jobs will not only depends on the source system’s data model, but sometimes also depends on the source system’s data content. For example, Linkedin heavily use hour glass framework : [https://engineering.linkedin.com/datafu/datafus-hourglass-incremental-data-processing-hadoop](https://engineering.linkedin.com/datafu/datafus-hourglass-incremental-data-processing-hadoop)
 
 to do incremental processing in Hadoop. As we are mining some lineage and operation information from logs, we need to specify the log format in our system to capture those information.
