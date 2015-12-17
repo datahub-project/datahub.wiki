@@ -13,3 +13,11 @@
 * [Integration Guide](Integration-Guide)
 * [Coding Guidelines](Coding-Guidelines)
 * [Contributing](Contributing)
+
+### ETL types
+* [HDFS Dataset]
+* [Teradata Dataset]
+* [Hive Dataset]
+* [Lineage]
+* [Azkaban Execution]
+* [Oozie Execution]
