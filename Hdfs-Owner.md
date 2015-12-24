@@ -1,2 +1,0 @@
-# HDFS Ownership Metadata ETL
-
