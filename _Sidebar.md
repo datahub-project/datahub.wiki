@@ -21,6 +21,6 @@
 * [Lineage]
 * [Azkaban Execution]
 * [Oozie Execution]
-* [HDFS Dataset Ownership](Hdfs-Owner)
+* [HDFS Dataset Ownership](Hdfs-Dataset-Ownership-Metadata-ETL)
 * [LDAP Directory](Ldap-Dir)
 * [Git Commit History](Git-Commit-Hist)
