@@ -10,9 +10,11 @@ Major source tables: COLUMNS_V2, SERDE_PARAMS
 
 ## Transform
 Major related file: [HiveTransform.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/HiveTransform.py)
+
 Transform the json output into csv format for easy of load.
 
 ## Load
 Major related file: [HiveLoad.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/HiveLoad.py)
+
 Load into mysql database.
 related tables : dict_dataset
