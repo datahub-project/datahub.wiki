@@ -15,12 +15,12 @@
 * [Contributing](Contributing)
 
 ### ETL types
-* [HDFS Dataset]
-* [Teradata Dataset]
-* [Hive Dataset]
-* [Lineage]
-* [Azkaban Execution]
-* [Oozie Execution]
+* [HDFS Dataset](Hdfs-Dataset)
+* [Teradata Dataset](Teradata-dataset)
+* [Hive Dataset](Hive-Dataset)
+* [Lineage](Lineage)
+* [Azkaban Execution](Azkaban-Execution)
+* [Oozie Execution](Oozie-Execution)
 * [HDFS Dataset Ownership](Hdfs-Dataset-Ownership-Metadata-ETL)
 * [LDAP Directory](Ldap-Directory-Metadata-ETL)
 * [Git Commit History](Git-Commit-Metadata-ETL)
