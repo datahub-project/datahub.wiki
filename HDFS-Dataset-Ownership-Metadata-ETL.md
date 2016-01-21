@@ -1,3 +1,4 @@
+This is an add-on feature.
 
 The way to store dataset ownership varies by companies. This dataset ownership metadata etl process gives an example of extracting owner information from a hive table.
 
