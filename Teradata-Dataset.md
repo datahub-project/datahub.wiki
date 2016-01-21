@@ -2,7 +2,7 @@ Collect dataset metadata from Teradata.
 
 
 ## Extract
-Major related file: TeradataExtract.py
+Major related file: [TeradataExtract.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/TeradataExtract.py)
 
 Get metadata from Teradata DBC databases,store them in local json file.
 Major source tables:
