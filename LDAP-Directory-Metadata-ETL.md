@@ -1,3 +1,4 @@
+This is an optional feature.
 
 Almost every enterprise has a ldap server. Those information are essential for any metadata that contains a ldap id. For example, if we have the owner id of a dataset, we also would like to know more about the owner: email address, phone number, manager, department, etc. All those information are coming from the ldap server.
 
