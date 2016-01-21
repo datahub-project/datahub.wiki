@@ -1,3 +1,4 @@
+This is an optional feature.
 
 Source file revision history is quite useful for tracking and determining ownership for jobs/datasets. We will fetch the commit information at file level for specified projects/repositories for Git.
 
