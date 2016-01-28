@@ -1,7 +1,7 @@
 1. [Overview](#overview)
 2. [Data model](#data-model)
 3. [Backend ETL](#backend-ETL)
-  1. [technology stacks](#technology-stacks)
+  1. [Technology stacks](#technology-stacks)
   2. [Dataset ETL](#dataset-etl)
   3. [Operation data ETL](#operation-data-etl)
   4. [Lineage ETL](#lineage-etl)
