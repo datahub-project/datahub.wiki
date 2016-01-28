@@ -15,7 +15,7 @@ As the workflows scale up, most companies will use some workflow management syst
 
 [[media/data-ecosystem.png]]
 
-As this project start from linkedin, we start from supporting the systems that Linkedin are using now.
+As this project started at LinkedIn, we started by supporting the systems that LinkedIn is using now.
 * Analytics Storage system : HDFS, Teradata
 * Execution : mapreduce, pig, hive, teradata sql.
 * workflow management : Azkaban, Appworx, Oozie
