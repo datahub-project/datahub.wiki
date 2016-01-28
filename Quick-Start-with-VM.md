@@ -12,7 +12,7 @@ For the ease of exploring the features of WhereHows, we prepared a VM image base
 
 
 # Steps to start the backend service
-1. Start the Backend Service by
+1. Start the WhereHows as Backend Service by
 ```
 cd wherehows;
 nohup ./runit &;
@@ -27,7 +27,27 @@ nohup ./runit &;
 
   c. Add the Teradata configuration through [Backend API](Backend-API#etl-job-property)
 
+4. To make sure all the Hadoop services are running, please refer to /root/bin/enable-all-hadoop-service.sh
+```
+chkconfig mysqld on
 
+chkconfig hadoop-hdfs-namenode on
+chkconfig hadoop-yarn-resourcemanager on
+chkconfig hadoop-hdfs-secondarynamenode on
+chkconfig hadoop-yarn-nodemanager on
+chkconfig hadoop-hdfs-datanode on
+chkconfig hadoop-mapreduce-historyserver on
+
+chkconfig hue on
+chkconfig oozie on
+chkconfig hive-metastore  on
+chkconfig hive-server2 on
+chkconfig zookeeper-server on
+chkconfig azkaban on
+
+chkconfig cloudera-scm-agent off
+chkconfig cloudera-scm-server off
+```
 
 ## Enjoy!
 
