@@ -8,7 +8,7 @@ For the ease of exploring the features of WhereHows, we prepared a VM image base
 
 4. Start VM, run this images.
 
-5. Open a browser, type in http://locahhost:9008
+5. Open a browser, type in http://localhost:9008
 
 
 # Steps to start the backend service
