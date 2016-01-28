@@ -1,5 +1,5 @@
 
-In one sentence, WhereHows collects metadata from various sources, standardize and model them together so that we can serve it as integrated metadata repository for many analytical purposes.
+In one sentence, WhereHows collects metadata from various sources, standardizes and models them together, and serves as an integrated metadata repository for many analytical purposes.
 
 # Where
 
