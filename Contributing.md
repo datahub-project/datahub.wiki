@@ -83,12 +83,12 @@ header has a special formation that includes a **type**, a **scope** and a
 ```
 The **header** is mandatory.
 
-Any lne of the commit message cannot be longer than 88 characters!
+Any line of the commit message cannot be longer than 88 characters!
 This allows the message to be easier to read on GitHub as well as in various
 git tools.
 
 ### Revert
-If the commit reverts a previosu commit, it should begin with `revert:`,
+If the commit reverts a previous commit, it should begin with `revert:`,
 followed by the header of the reverted commit. In the body it should say:
 `This reverts commit <hash>`, where the hash is the SHA of the commit being
 reverted.
