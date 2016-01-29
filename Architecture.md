@@ -17,7 +17,7 @@
 [[media/architecture.png]]
 
 
-On a high level view, WhereHows system can divide into three parts: data model, backend ETL and UI. We have  periodical jobs fetching metadata from different systems, and then transform and store them in WhereHows repository. These jobs can be scheduled through our internal AKKA scheduler, it also can be run independently or schedule through any other schedulers. Our storage currently is a Mysql Database. And we also provide UI and API to interact with users.
+On a high level view, WhereHows system can divide into three parts: data model, backend ETL and Web Service. We have  periodical jobs fetching metadata from different systems, and then transform and store them in WhereHows repository. These jobs can be scheduled through our internal AKKA scheduler, it also can be run independently or schedule through any other schedulers. Our storage currently is a Mysql Database. And we also provide UI and API to interact with users.
 
 
 # Data model
