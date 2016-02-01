@@ -9,9 +9,9 @@ In one sentence, WhereHows collects metadata from various sources, standardizes 
 # How
 
 [[media/login-page.png]]
-[[media/home-datasets.png]]
-[[media/dataset-detail.png]]
-[[media/dataset-lineage.png]]
+[[media/home-datasets-mosaics.png]]
+[[media/dataset-detail-mosaics.png]]
+[[media/lineage-mosaics.png]]
 
 **Data Discovery**
 Find data objects (tables, columns) cross platform by a few key strokes.
