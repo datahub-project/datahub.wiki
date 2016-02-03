@@ -41,6 +41,7 @@ Collect dataset metadata from hadoop.
 Not in real production environment, the machine that used to run this ETL job is usally different from the machine that is gateway to hadoop. So we need to copy the runnable jar file to remote machine, execute remotely and copy back the result.
 
 List of properties in the wh_etl_job_property table that required for the ETL process:
+
 | configuration key | description|
 |---|---|
 | hdfs.cluster | cluster name|
