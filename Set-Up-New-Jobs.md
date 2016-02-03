@@ -65,101 +65,67 @@ Collect dataset metadata from teradata
 
 List of properties required for the ETL process:
 
-| configuration key | description| example|
-|---|---|---|
-|teradata.databases|the databases that will be collected, common separated| financial,manufacturing,retail,tpch,transportation|
-|teradata.db.driver|teradata database driver|com.teradata.jdbc.TeraDriver|
-|teradata.db.jdbc.url|teradata database jdbc url (not including username and password)|jdbc:teradata://localhost/DBS_PORT=1025,LOGMECH=TD2,CHARSET=UTF16,TMODE=TERA|
-|teradata.db.password| | |
-|teradata.db.username| | |
-|teradata.default_database|default database for connection| |
-|teradata.field_metadata|place to store the field metadata csv file | /var/tmp/wherehows/field_metadata |
-|teradata.log|place to store the log file|/var/tmp/wherehows/teradata_log |
-|teradata.metadata|place to store metadata csv file| |
-|teradata.sample.skip.list| the tables you want to skip for sample data collecting (e.g. for security reason||
-|teradata.sample_output|place to store sample data file||
-|teradata.schema_output|place to store schema data file| |
+| configuration key | description   |
+|---                |---            |
+|teradata.databases|the databases that will be collected, common separated e.g. financial,manufacturing|
+|teradata.db.driver|teradata database driver e.g. com.teradata.jdbc.TeraDriver|
+|teradata.db.jdbc.url|teradata database jdbc url (not including username and password) e.g. jdbc:teradata://localhost/DBS_PORT=1025|
+|teradata.db.password| |
+|teradata.db.username| |
+|teradata.default_database|default database for connection|
+|teradata.field_metadata|place to store the field metadata csv file  e.g. var/tmp/wherehows/field_metadata |
+|teradata.log|place to store the log file e.g. /var/tmp/wherehows/teradata_log |
+|teradata.metadata|place to store metadata csv file|
+|teradata.sample.skip.list| the tables you want to skip for sample data collecting (e.g. for security reason|
+|teradata.sample_output|place to store sample data file|
+|teradata.schema_output|place to store schema data file|
 
 ## Azkaban Execution Metadata ETL
 Collect Azkaban flows/jobs definitions, dags, executions, owners and schedules.
 
 List of properties required for the ETL process:
-- az.db.driver
-`
-azkaban database driver, i.e. com.mysql.jdbc.Driver
-`
-- az.db.jdbc.url
-`
-azkaban database jdbc url (not including username and password), e.g. jdbc:mysql://localhost:3306/azkaban
-`                           
-- az.db.password
-`
-azkaban database password
-`
-- az.db.username
-`
-azkaban database username
-`                             
-- az.exec_etl.lookback_period.in.minutes
-`
-lookback period in minutes for executions
-`
+
+| configuration key | description   |
+|---                |---            |
+| az.db.driver      |azkaban database driver, i.e. com.mysql.jdbc.Driver|
+| az.db.jdbc.url    | azkaban database jdbc url (not including username and password), e.g. jdbc:mysql://localhost:3306/azkaban|
+|az.db.password     | azkaban database password|
+|az.db.username     |azkaban database username|
+|az.exec_etl.lookback_period.in.minutes|lookback period in minutes for executions|
 
 ## Oozie Execution Metadta ETL
 Collect Oozie workflow/coordinate jobs/actions dags, executions, owners and schedules.
 
 List of properties required for the ETL process:
-- oz.db.driver
-`
-oozie database driver, i.e. com.mysql.jdbc.Driver
-`                              
-- oz.db.jdbc.url
-`
-oozie database jdbc url (not including username and password), e.g. jdbc:mysql://localhost:3306/oozie
-`                                
-- oz.db.password
-`
-oozie database password
-`                                  
-- oz.db.username
-`
-oozie database username
-`                              
-- oz.exec_etl.lookback_period.in.minutes
-`
-lookback period in minutes for executions
-`
+
+| configuration key | description   |
+|---                |---            |
+|oz.db.driver       |oozie database driver, i.e. com.mysql.jdbc.Driver|                          |oz.db.jdbc.url     |oozie database jdbc url (not including username and password), e.g. jdbc:mysql://localhost:3306/oozie|
+|oz.db.password     |oozie database password|
+| oz.db.username    |oozie database username|
+| oz.exec_etl.lookback_period.in.minutes|lookback period in minutes for executions|
+
 
 ## Azkaban Lineage Metadata ETL
 Collect azkaban lineage metadata
 
 List of properties required for the ETL process:
-- az.db.driver
-`azkaban database driver, i.e. com.mysql.jdbc.Driver`
-- az.db.jdbc.url
-`azkaban database jdbc url (not including username and password), e.g. jdbc:mysql://localhost:3306/azkaban`                           
-- az.db.password
-`azkaban database password`                            
-- az.db.username
-`azkaban database username`                   
-- az.default.hadoop.database.id
-`default hadoop cluster correspond to this azkaban instance`           
-- az.hadoop.jobhistory.server.url
-` job history server that used to get the job configure file. e.g.: http://localhost:19888/ws/v1/history/mapreduce/jobs`
-- az.lineage.actor.timeout
-` time out for each thread`                
-- az.lineage_etl.lookback_period.in.minutes
-` lookback period in minutes for the jobs that will process for lineage mining`
-- az.server.password
-` optional. azkaban server password to get azkaban log. (default get from azkaban db)`
-- az.server.url
-` optional. azkaban server url to get azkaban log. (default get from azkaban db)`
-- az.server.username
-` optional. azkaban server username to get azkaban log. (default get from azkaban db)`
-- krb5.kdc
-`optional. used for login to hadoop namenode service (if you use kerberos)`
-- krb5.realm
-`optional. used for login to hadoop namenode service (if you use kerberos)`  
+
+| configuration key | description   |
+|---                |---            |
+|az.db.driver       |azkaban database driver, i.e. com.mysql.jdbc.Driver|
+|az.db.jdbc.url     |azkaban database jdbc url (not including username and password), e.g. jdbc:mysql://localhost:3306/azkaban|
+|az.db.password     |azkaban database password|
+|az.db.username     |azkaban database username|
+|az.default.hadoop.database.id|default hadoop cluster correspond to this azkaban instance|
+|az.hadoop.jobhistory.server.url|job history server that used to get the job configure file. e.g.: http://localhost:19888/ws/v1/history/mapreduce/jobs|
+|az.lineage.actor.timeout|time out for each thread, in seconds|
+|az.lineage_etl.lookback_period.in.minutes|lookback period in minutes for the jobs that will process for lineage mining|
+|az.server.password|optional. azkaban server password to get azkaban log. (default get from azkaban db)|
+|az.server.url|optional. azkaban server url to get azkaban log. (default get from azkaban db)|
+|az.server.username|optional. azkaban server username to get azkaban log. (default get from azkaban db)|
+|krb5.kdc|optional. used for login to hadoop namenode service (if you use kerberos)|
+|krb5.realm|optional. used for login to hadoop namenode service (if you use kerberos)|
 
 
 <a name="content-config">
