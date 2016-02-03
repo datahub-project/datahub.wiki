@@ -40,17 +40,13 @@ Submit a scheduled metadata collection ETL job using the API:
 Collect dataset metadata from hadoop.
 Not in real production environment, the machine that used to run this ETL job is usally different from the machine that is gateway to hadoop. So we need to copy the runnable jar file to remote machine, execute remotely and copy back the result.
 
-<<<<<<< HEAD
+
 List of properties in the wh_etl_job_property table that required for Hadoop dataset ETL process:
-=======
-List of properties in the wh_etl_job_property table that required for the ETL process:
->>>>>>> acac7706b0a93ca45fbfe31d02ec0d7de9c6a7f9
 
 | configuration key | description|
 |---|---|
 | hdfs.cluster | cluster name|
 | hdfs.remote.machine | remote hadoop gateway machine name (could be localhost) |
-<<<<<<< HEAD
 |hdfs.private_key_location | private key used to login into remote machine |
 |hdfs.remote.jar|jar file location on remote machine|
 |hdfs.remote.user|user to login on remote machine|
@@ -62,35 +58,6 @@ List of properties in the wh_etl_job_property table that required for the ETL pr
 |hdfs.local.sample|place to store sample file|
 |hdfs.white_list|the white list of folder to collect metadata|
 |hdfs.num_of_thread|optional. number of thread you want to scrape the hdfs|
-=======
-
-- hdfs.cluster
-`cluster name`    
-- hdfs.remote.machine
-`remote hadoop gateway machine name (could be localhost)`  
-- hdfs.private_key_location
-`private key used to login into remote machine`                
-- hdfs.remote.jar
-`jar file location on remote machine`  
-- hdfs.remote.user
-`user to login on remote machine`    
-- hdfs.remote.raw_metadata
-`metadata json file location on remote machine`                  
-- hdfs.remote.sample
-`sample data csv file location on remote machine`                           
-- hdfs.local.field_metadata
-`place to store field metadata file`                 
-- hdfs.local.metadata
-`place to store metadata csv file`                      
-- hdfs.local.raw_metadata
-`place to store metadata json file`                   
-- hdfs.local.sample
-`place to store sample file`                     
-- hdfs.white_list
-`the white list of folder to collect metadata`
-- hdfs.num_of_thread
-`optional. number of thread you want to scrape the hdfs`  
->>>>>>> acac7706b0a93ca45fbfe31d02ec0d7de9c6a7f9
 
 
 ## Teradata Dataset Metadata ETL
@@ -109,8 +76,8 @@ List of properties required for the ETL process:
 |teradata.field_metadata|place to store the field metadata csv file | /var/tmp/wherehows/field_metadata |
 |teradata.log|place to store the log file|/var/tmp/wherehows/teradata_log |
 |teradata.metadata|place to store metadata csv file| |
-|teradata.sample.skip.list| the tables you want to skip for sample data collecting (e.g. for security reason| |
-|teradata.sample_output|place to store sample data file| |
+|teradata.sample.skip.list| the tables you want to skip for sample data collecting (e.g. for security reason||
+|teradata.sample_output|place to store sample data file||
 |teradata.schema_output|place to store schema data file| |
 
 ## Azkaban Execution Metadata ETL
