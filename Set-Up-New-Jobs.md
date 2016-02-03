@@ -70,13 +70,13 @@ List of properties required for the ETL process:
 |teradata.databases|the databases that will be collected, common separated e.g. financial,manufacturing|
 |teradata.db.driver|teradata database driver e.g. com.teradata.jdbc.TeraDriver|
 |teradata.db.jdbc.url|teradata database jdbc url (not including username and password) e.g. jdbc:teradata://localhost/DBS_PORT=1025|
-|teradata.db.password| |
-|teradata.db.username| |
+|teradata.db.username| teradata database user name |
+|teradata.db.password| teradata database password |
 |teradata.default_database|default database for connection|
 |teradata.field_metadata|place to store the field metadata csv file  e.g. var/tmp/wherehows/field_metadata |
 |teradata.log|place to store the log file e.g. /var/tmp/wherehows/teradata_log |
 |teradata.metadata|place to store metadata csv file|
-|teradata.sample.skip.list| the tables you want to skip for sample data collecting (e.g. for security reason|
+|teradata.sample.skip.list| the tables you want to skip for sample data collecting (e.g. for security reason)|
 |teradata.sample_output|place to store sample data file|
 |teradata.schema_output|place to store schema data file|
 

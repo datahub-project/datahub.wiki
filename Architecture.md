@@ -67,7 +67,7 @@ e.g. Azkaban is execute on a flow level, it has a unique key for flow execution,
 
 * Painpoint 2:
 Many source metadata systems do not track version/revision, or track version at the less intuitive level. WhereHows use the mapping logic to tracking the changes at more human-friendly level:
-e.g. WhereHows derived flow version: certain scheduler like Oozie does not keep a version of a flow, and even Azkaban lack a flow level version, wherehows uses the derived DAG version as the general version for the all operation data.
+e.g. WhereHows derived flow version: certain scheduler like Oozie does not keep a version of a flow, and even Azkaban lack a flow level version. In these cases, after we collect the flow metadata, we compare with the old DAG structure, keep the version number internally. Wherehows uses the derived DAG version as the general version for all operation data. 
 
 ## Lineage ETL
 Lineage information refers to the dependency of jobs and datasets. Also include some operation data such as this is a read or write operation, how many record it read/write.
