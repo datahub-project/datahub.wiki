@@ -11,6 +11,8 @@ The name of WhereHows means WHERE is my data, and HOW it get produced/consumed.
 A real start by configuring in your customized environment :
 [Getting-Started](Getting-Started)
 
+An introduction of the whole system : 
+[Architecture](Architecture)
 
 # How
 login page
