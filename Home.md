@@ -1,7 +1,7 @@
 
 In one sentence, WhereHows collects metadata from various sources, standardizes and models them together, and serves as an integrated metadata repository for many analytical purposes.
 
-The name of WhereHows means WHERE is my data, and HOW it get produce/consume.
+The name of WhereHows means WHERE is my data, and HOW it get produced/consumed.
 
 # Where
 
