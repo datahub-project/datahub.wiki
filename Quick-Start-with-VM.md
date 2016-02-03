@@ -1,5 +1,10 @@
 
-For the ease of exploring the features of WhereHows, we prepared a VM image based on [Cloudera Quick Start VM for CDH 5.4.x](#http://www.cloudera.com/content/cloudera/en/downloads/quickstart_vms/cdh-5-4-x.html). So you can easily try WhereHows within minutes.
+For the ease of exploring the features of WhereHows, we prepared a VM image based on [Cloudera Quick Start VM for CDH 5.4.x](#http://www.cloudera.com/content/cloudera/en/downloads/quickstart_vms/cdh-5-4-x.html).
+
+In this VM, we prepared some sample data on hdfs, and set up Azkaban and Oozie to run several sample jobs.
+And we run the WhereHows Service to collect metadata from these systems.
+So you can easily try WhereHows within minutes.
+
 
 # Steps to exploring the WhereHows app
 1. Download and install the latest version of [VMware Player][vmplayer], for example VMware Player 12.0.

@@ -1,16 +1,25 @@
 
 In one sentence, WhereHows collects metadata from various sources, standardizes and models them together, and serves as an integrated metadata repository for many analytical purposes.
 
+The name of WhereHows means WHERE is my data, and HOW it get produce/consume.
+
 # Where
 
 10 minutes quick start with VM :
 [Quick-Start-With-VM](Quick-Start-With-VM)
 
-# How
+A real start by configuring in your customized environment :
+[Getting-Started](Getting-Started)
 
+
+# How
+login page
 [[media/login-page.png]]
+dataset page
 [[media/home-datasets-mosaics.png]]
+dataset detail page
 [[media/dataset-detail-mosaics.png]]
+lineage page
 [[media/lineage-mosaics.png]]
 
 **Data Discovery**
