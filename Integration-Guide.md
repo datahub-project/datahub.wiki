@@ -8,7 +8,7 @@
 
 WhereHows's most valuable part is ingesting information from different systems, integrating together to mining the insights. So the more source systems it can collect, the higher value it brings.
 
-There are several build-in ETL types, which user only need to configure some connection and running environment information then they are good to go, details in [Set Up A New Job](Set-Up-A-New-Job). User can also push the data through API or even create new ETL job types as they needed.
+There are several build-in ETL types, which user only need to configure some connection and running environment information then they are good to go, details in [Set Up New Jobs](Set-Up-New-Jobs). User can also push the data through API or even create new ETL job types as they needed.
 
 <a name="push">
 # Push data through API
