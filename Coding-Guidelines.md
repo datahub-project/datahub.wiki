@@ -8,7 +8,7 @@ Use standard LinkedIn code style in eclipse/idea to format the code.
 * data-model
 `DDL for data model. This module contains all table created statements you should run in your mysql service`
 * hadoop-dataset-extractor-standalone
-`HDFS scrawler that run on (remote) hadoop gateway.`
+`HDFS crawler that run on (remote) hadoop gateway.`
 * metadata-etl
 `All other backend ETL process. This module contains java and jython code. Jython files are in the resource folder.`
 * web
