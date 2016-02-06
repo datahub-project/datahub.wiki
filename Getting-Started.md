@@ -61,7 +61,7 @@ git clone https://github.com/linkedin/WhereHows.git
 ```
 
 ### Download Third party jar files
-To connect to certain data sources to fetch metadata, you may need to download the corresponding JDBC drivers which are not included in WhereHows source code repository.
+To connect to certain data sources to fetch metadata, you may need to download the corresponding JDBC drivers which are not included in WhereHows source code repository. You then need to copy these jars into the **extralibs** directory under the metadata-etl folder.
 * Teradata JDBC
 <br>Please download from https://downloads.teradata.com/download/connectivity/jdbc-driver and put tdgssconfig.jar and terajdbc4.jar under the **extralibs** directory
 * MySQL JDBC
