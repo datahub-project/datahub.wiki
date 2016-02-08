@@ -42,6 +42,8 @@ source ~/.bashrc
 ### Update Play build option
 Update the file $PLAY_HOME/framework/build
 
+Need to change the stack size of JVM for play building.
+
 Change the line
 
 ```bash
@@ -50,7 +52,7 @@ Change the line
 to
 
 ```bash
-"$JAVA" ${DEBUG_PARAM} -Xms512M -Xmx2048M -Xss2M -XX:ReservedCodeCacheSize=192m -XX:+CMSClassUnloadingEnabled -XX:MaxPermSize=2048M ${JAVA_OPTS} -Dfile.encoding=UTF-8 -Dplay.version="${PLAY_VERSION}" -Dplay.home=`dirname $0` -Dsbt.boot.properties=`dirname $0`/sbt/sbt.boot.properties -Dsbt.scala.version=${SBT_SCALA_VERSION} ${PLAY_OPTS} -jar `dirname $0`/sbt/sbt-launch.jar "$@"
+"$JAVA" ${DEBUG_PARAM} -Xms512M -Xmx1536M -Xss2M -XX:ReservedCodeCacheSize=192m -XX:+CMSClassUnloadingEnabled -XX:MaxPermSize=512M ${JAVA_OPTS} -Dfile.encoding=UTF-8 -Dplay.version="${PLAY_VERSION}" -Dplay.home=`dirname $0` -Dsbt.boot.properties=`dirname $0`/sbt/sbt.boot.properties -Dsbt.scala.version=${SBT_SCALA_VERSION} ${PLAY_OPTS} -jar `dirname $0`/sbt/sbt-launch.jar "$@"
 ```
 
 ### Download source code
@@ -75,9 +77,9 @@ Then reference these third-party jar files in the dependencies section inside **
 
 ### Build the source code
 ```bash
-gradle build -x test
+gradle build
 ```
->\* You can't test as long as you haven't set up all the connections. Please refer to [Coding Guidelines](#Coding-Guidelines) to check how to set up local unit test.
+>\* Some tests are disabled as they need some extra configurations such as connection information. Please refer to [Coding Guidelines](#Coding-Guidelines) to check how to set up local unit test.
 
 # Set up your database
 Set up your mysql service. Create all tables in DDL folder.
