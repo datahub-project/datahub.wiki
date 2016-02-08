@@ -40,9 +40,8 @@ source ~/.bashrc
 ```
 
 ### Update Play build option
-Update the file $PLAY_HOME/framework/build
 
-Need to change the stack size of JVM for play building.
+In the next build step, you may see the 'StackOverflowError'. That's because the JVM size is too small for this play application compiling. You need to update the file `$PLAY_HOME/framework/build` to increase stack size of JVM for play building.
 
 Change the line
 
@@ -54,6 +53,9 @@ to
 ```bash
 "$JAVA" ${DEBUG_PARAM} -Xms512M -Xmx1536M -Xss2M -XX:ReservedCodeCacheSize=192m -XX:+CMSClassUnloadingEnabled -XX:MaxPermSize=512M ${JAVA_OPTS} -Dfile.encoding=UTF-8 -Dplay.version="${PLAY_VERSION}" -Dplay.home=`dirname $0` -Dsbt.boot.properties=`dirname $0`/sbt/sbt.boot.properties -Dsbt.scala.version=${SBT_SCALA_VERSION} ${PLAY_OPTS} -jar `dirname $0`/sbt/sbt-launch.jar "$@"
 ```
+
+You may also see this warning in compiling log, just ignore it.
+Java HotSpot(TM) 64-Bit Server VM warning: ignoring option MaxPermSize=512M; support was removed in 8.0
 
 ### Download source code
 
