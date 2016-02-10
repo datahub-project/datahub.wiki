@@ -6,16 +6,16 @@
 <a name="introduction">
 # Introduction
 
-WhereHows's most valuable part is ingesting information from different systems, integrating together to mining the insights. So the more source systems it can collect, the higher value it brings.
+WhereHows' most valuable feature is that it gathers information from different systems, integrating the data to mine it for insights. The more source systems it can collect, the higher value it brings.
 
-There are several build-in ETL types, which user only need to configure some connection and running environment information then they are good to go, details in [Set Up New Jobs](Set-Up-New-Jobs). User can also push the data through API or even create new ETL job types as they needed.
+There are several built-in ETL types, which are only used to configure some connection and running environment information. After this is done, the user can start using WhereHows. See the details in [Set Up New Jobs](Set-Up-New-Jobs). A user can also push the data through an API or even create new ETL job types as needed.
 
 <a name="push">
 # Push data through API
 
-As the ETL process can be highly customized, user can do their own ETL process totally out of box, and only push the result into WhereHows repository by using post API. The benefit of using API to integrate new data source is our system will reflect the data in real time. The common use case is there is an external service that executes the ETL process, and will post the metadata once the ETL job is done or a milestone/checkpoint is reached.
+Because the ETL process can be highly customized, a user can create their own ETL process completely outside, and then push the result into WhereHows repository by using the post API. The benefit of using the API to integrate a new data source is that our system will reflect the data in real time. The common use case is when there is an external service that executes the ETL process, and posts the metadata once the ETL job is done or a milestone/checkpoint is reached.
 
-We provide Post APIs for Dataset, Lineage:
+We provide Post APIs for Dataset and Lineage:
 
 - Dataset: [Add a dataset record](Backend-API#dataset-post)
 - Lineage: [Add a lineage record](Backend-API##lineage-post)
@@ -23,10 +23,9 @@ We provide Post APIs for Dataset, Lineage:
 
 # Add a New Metadata ETL Type
 
-  Besides customized build-in ETL types, user can also implement their own types.
-  For the ease of integration, we define some *data interfaces* for every ETL step. They are basically some schemas that mapping to our data models. So we recommend using the data interfaces to write to a file, then do batch loading into database.
+Besides customized build-in ETL types, you can also implement your own types. For the ease of integration, we define some *data interfaces* for every ETL step. They are basically schemas that map to our data models. We recommend using the data interfaces to write to a file, then do batch loading into the database.
 
-  Here is the coarse-grained steps of add a new Job types
+Here are the coarse-grained steps to add a new Job type:
 
   1. Extend the EtlJob abstract class with customized extract(), transform(), load() function
 
@@ -34,7 +33,7 @@ We provide Post APIs for Dataset, Lineage:
 
   3. Add the new EtlJob subclass option into EtlJobFactory in backend-service
 
- We are on the way to integrate more and more source systems, and definitely welcome pull request for integration of new source systems. Below is a list of other systems that we plan to integrated.
+We are making progress at integrating more source systems, and definitely welcome pull requests for integration of new source systems. Below is a list of other systems that we plan to integrate.
 
 ### Future Plan
 
@@ -49,4 +48,4 @@ We provide Post APIs for Dataset, Lineage:
 ||Appworx*|
 ||Informatica*|
 
->\* We already support this function in LinkedIn's internal version, but not yet in the open source version due to some library license limitation.
+>\* We already support this function in LinkedIn's internal version, but not yet in the open source version due to some library license limitations.
