@@ -19,6 +19,6 @@ As this project started at LinkedIn, we started by supporting the systems that L
 In enterprise data ecosystems, storage of data will be spread across storage systems, job execution will be spread across different execution engines and scheduled by different systems. We need a system to integrate all information together to make better use of our data.
 
 # Use Cases
-* Use case 1: Onboarding new people. WhereHows category of dataset actually is a good place to let new people get a complete view of how data is organized in the company.
+* Use case 1: Onboarding new people. WhereHows type of dataset is actually a good place to let new people get a complete view of how data is organized in the company.
 * Use case 2: Find datasets. Most of time you came up with an idea, you know you need to use some datasets, but don't know the exact information of the dataset. Using WhereHows, you can search from murky semantics for data and columns, and you'll find the locations, schemas, columns information, partitions, and sample data of the dataset. You can also view how other people are using them.
 * Use case 3: Find the impacted Jobs/Data. For example, you are changing a dataset that you owned, maybe change to a new places, or remove some columns, you need to know who is consuming this dataset. Now you can use WhereHows lineage tracing function to find all jobs that are reading from this dataset. You can then notify them about your change.
