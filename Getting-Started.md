@@ -14,7 +14,7 @@ WhereHows runs in an complete data ecosystem. Before you run the WhereHows appli
 
 # Preparation
 ### Dependencies
-* [Gradle][gradle] >= 2.3
+* [Gradle][gradle] >= 2.4
 * [Play][play] = 2.2.4
 * [Java](#https://www.java.com/en/download/) = 1.8
 * [Mysql](#https://www.mysql.com/) >= 5.6
@@ -22,18 +22,18 @@ WhereHows runs in an complete data ecosystem. Before you run the WhereHows appli
 ### Pull Gradle and Play
 ```bash
 wget http://downloads.typesafe.com/play/2.2.4/play-2.2.4.zip
-wget http://services.gradle.org/distributions/gradle-2.3-bin.zip
+wget http://services.gradle.org/distributions/gradle-2.4-bin.zip
 ```
 
 ### Unzip and set GRADLE_HOME and PLAY_HOME
 ```bash
 # Unzip, Remove zipped folder, move gradle/play folder to $HOME
-unzip gradle-2.3-bin.zip && rm gradle-2.3-bin.zip && mv gradle-2.3 $HOME/
+unzip gradle-2.4-bin.zip && rm gradle-2.4-bin.zip && mv gradle-2.4 $HOME/
 unzip play-2.2.4.zip && rm play-2.2.4.zip && mv play-2.2.4 $HOME/
 
 # Add PLAY_HOME, GRADLE_HOME. Update Path to include new gradle, alias to counteract issues
 echo 'export PLAY_HOME="$HOME/play-2.2.4"' >> ~/.bashrc
-echo 'export GRADLE_HOME="$HOME/gradle-2.3"' >> ~/.bashrc
+echo 'export GRADLE_HOME="$HOME/gradle-2.4"' >> ~/.bashrc
 echo 'export PATH=$PATH:$GRADLE_HOME/bin' >> ~/.bashrc
 echo 'alias gradle=$GRADLE_HOME/bin/gradle' >> ~/.bashrc
 source ~/.bashrc
@@ -41,7 +41,7 @@ source ~/.bashrc
 
 ### Update Play build option
 
-In the next build step, you may see the 'StackOverflowError'. That's because the JVM size is too small for this play application compiling. You need to update the file `$PLAY_HOME/framework/build` to increase stack size of JVM for play building.
+In the next build step, you may see the 'StackOverflowError'. That's because the JVM stack size is too small for this play application compiling. You need to update the file `$PLAY_HOME/framework/build` to increase stack size of JVM to 2M or more.
 
 Change the line
 
@@ -55,7 +55,8 @@ to
 ```
 
 You may also see this warning in compiling log, just ignore it.
-Java HotSpot(TM) 64-Bit Server VM warning: ignoring option MaxPermSize=512M; support was removed in 8.0
+
+```Java HotSpot(TM) 64-Bit Server VM warning: ignoring option MaxPermSize=512M; support was removed in 8.0```
 
 ### Download source code
 
@@ -65,7 +66,7 @@ git clone https://github.com/linkedin/WhereHows.git
 ```
 
 ### Download Third party jar files
-To connect to certain data sources to fetch metadata, you may need to download the corresponding JDBC drivers which are not included in WhereHows source code repository. You then need to copy these jars into the **extralibs** directory under the metadata-etl folder.
+To connect to certain data sources to fetch metadata, you may need to download the corresponding JDBC drivers which are not included in WhereHows source code repository. You then need to copy these jars into the **extralibs** directory under the **metadata-etl** folder.
 * Teradata JDBC
 <br>Please download from https://downloads.teradata.com/download/connectivity/jdbc-driver and put tdgssconfig.jar and terajdbc4.jar under the **extralibs** directory
 * MySQL JDBC
@@ -82,6 +83,14 @@ Then reference these third-party jar files in the dependencies section inside **
 gradle build
 ```
 >\* Some tests are disabled as they need some extra configurations such as connection information. Please refer to [Coding Guidelines](#Coding-Guidelines) to check how to set up local unit test.
+
+#### Edit the source code in IDE
+* For IntelliJ
+  * run ```gradle idea```
+  * in IntelliJ "File -> Import -> Gradel"
+* For Eclipse: 
+  * run ```gradle eclipse```
+  * in Eclipse "File -> Import -> Gradle -> Gradle Project" 
 
 # Set up your database
 Set up your mysql service. Create all tables in DDL folder.
