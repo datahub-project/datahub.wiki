@@ -9,24 +9,30 @@ So you can easily try WhereHows within minutes.
 # Steps to exploring the WhereHows app
 1. Download and install the latest version of [VMware Player][vmplayer], for example VMware Player 12.0.
 
-2. Download image of [WhereHows]
+2. Download image of [WhereHows][WhereHows]
 
 4. Start VM, run this images.
 
-5. Open a browser, type in http://localhost:9008
+5. Start WhereHows frontend service:
+```
+  cd ~/wherehows;
+  ./runfrontend;
+```
+
+6. Open a browser, type in http://localhost:9008
 
 
 # Steps to start the backend service
 1. Start the WhereHows as Backend Service by
 ```
 cd wherehows;
-nohup ./runit &;
+nohup ./runbackend &;
 ```
 2. There is already some jobs set up in VM. You can also add new jobs followed the instruction of [Set Up New Jobs](Set-Up-New-Jobs)
 
 3. If you want to start the Teradata metadata ETL job, you need to set up a Teradata VM.
 
-  a. Download image of [Teradata]
+  a. Download image of [Teradata][Teradata]. (TDExpress15.00.02_Sles11_40GB is a good choice as it contains some sample data)
 
   b. Start a VM of Teradata followed teradata instruction
 
@@ -58,5 +64,5 @@ chkconfig cloudera-scm-server off
 
 
 [vmplayer]: https://www.vmware.com/products/player
-[WhereHows]: https://
-[Teradata]: http://
+[WhereHows]: https://linkedin.box.com/wherehows-demo-in-cloudera-vm
+[Teradata]: https://downloads.teradata.com/download/database/teradata-express-for-vmware-player
