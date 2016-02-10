@@ -87,7 +87,8 @@ gradle build
 #### Edit the source code in IDE
 * For IntelliJ
   * run ```gradle idea```
-  * in IntelliJ "File -> Import -> Gradel"
+  * in IntelliJ "File -> Open" : WhereHows/build.gradle
+  * "File -> Project Structure -> Project -> Project language level" : 8 
 * For Eclipse: 
   * run ```gradle eclipse```
   * in Eclipse "File -> Import -> Gradle -> Gradle Project" 
