@@ -10,14 +10,14 @@ And we run the WhereHows Service to collect metadata from these systems, so you 
 
 2. Download the image of [WhereHows][WhereHows]
 
-4. Start VM and run the image.
+3. Start VM and run the image.
 
-5. Start WhereHows frontend service:
+4. Start WhereHows frontend service:
 ```
   cd ~/wherehows;
   ./runfrontend;
 ```
-6. Open a browser, type: **http://localhost:9008**
+5. Open a browser, type: **http://localhost:9008**
 
 
 # Steps to start the backend service
