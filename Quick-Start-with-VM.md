@@ -62,6 +62,6 @@ chkconfig cloudera-scm-server off
 ## Enjoy!
 
 
-[VMWare Player]: https://www.vmware.com/products/player
+[VMPlayer]: https://www.vmware.com/products/player
 [WhereHows]: https://linkedin.box.com/wherehows-demo-in-cloudera-vm
 [Teradata]: https://downloads.teradata.com/download/database/teradata-express-for-vmware-player
