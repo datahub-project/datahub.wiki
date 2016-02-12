@@ -17,7 +17,7 @@ WhereHows runs in an complete data ecosystem. Before you run the WhereHows appli
 * [Gradle][gradle] >= 2.4
 * [Play][play] = 2.2.4
 * [Java](#https://www.java.com/en/download/) = 1.8
-* [Mysql](#https://www.mysql.com/) >= 5.6
+* [MySQL](#https://www.mysql.com/) >= 5.6
 
 ### Pull Gradle and Play
 ```bash
