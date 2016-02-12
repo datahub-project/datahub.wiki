@@ -13,19 +13,19 @@ And we run the WhereHows Service to collect metadata from these systems, so you 
 3. Start VM and run the image.
 
 4. Start WhereHows frontend service:
-```
-  cd ~/wherehows;
-  ./runfrontend;
-```
+    ```
+      cd ~/wherehows;
+      ./runfrontend;
+    ```
 5. Open a browser, type: **http://localhost:9008**
 
 
 # Steps to start the backend service
 1. Start the WhereHows Backend Service:
-```
-cd wherehows;
-nohup ./runbackend &;
-```
+    ```
+    cd wherehows;
+    nohup ./runbackend &;
+    ```
 2. There are already some jobs set up in VM. You can also add new jobs following the instruction in [Set Up New Jobs](Set-Up-New-Jobs).
 
 3. If you want to start the Teradata metadata ETL job, you need to set up a Teradata VM.
