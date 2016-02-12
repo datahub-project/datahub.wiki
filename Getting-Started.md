@@ -7,17 +7,17 @@
 
 # External Systems
 WhereHows runs in an complete data ecosystem. Before you run the WhereHows application, ensure that the corresponding external systems are running. For information about how to run those systems, refer to the specific system guide.
-* [Hadoop](#https://hadoop.apache.org/)
-* [Teradata](#http://www.teradata.com/)
-* [Azkaban](#https://azkaban.github.io/)
-* [Oozie](#http://oozie.apache.org/)
+* [Hadoop](https://hadoop.apache.org/)
+* [Teradata](http://www.teradata.com/)
+* [Azkaban](https://azkaban.github.io/)
+* [Oozie](http://oozie.apache.org/)
 
 # Preparation
 ### Dependencies
 * [Gradle][gradle] >= 2.4
 * [Play][play] = 2.2.4
-* [Java](#https://www.java.com/en/download/) = 1.8
-* [MySQL](#https://www.mysql.com/) >= 5.6
+* [Java](https://www.java.com/en/download/) = 1.8
+* [MySQL](https://www.mysql.com/) >= 5.6
 
 ### Pull Gradle and Play
 ```bash
