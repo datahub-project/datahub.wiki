@@ -1,12 +1,12 @@
 
 
-As metadata ETL jobs highly depend on the source systems' data models, and the difference between various models sometimes is significant, most ETL part have to be rewritten for the new source systems. In our design, we try to make the work that users need to do for integrating a new system as easy as possible.
+As metadata ETL jobs highly depend on the source systems' data models, and the difference between various models sometimes is significant, most ETL parts have to be rewritten to use in new source systems. In our design, we try to minimize any work that needs to be done for integrating a new system.
 
-This document will describe step by step about how user can integrate a new source systems into WhereHows. There are several build-in ETL types, which user only need to configure some connection and running environment information then they are good to go. User can also push the data through API or even create new ETL job types (reference in [Integration Guide](#Integration-Guide)) as they needed.
+This document provides step-by-step instructions for how you can integrate a new source system into WhereHows. There are several build-in ETL types, which only require that you configure connections and the running environment information, then you can get started. You can also push the data through the API or even create new ETL job types (refer to the [Integration Guide](#Integration-Guide)) as they needed.
 
 # Built-In Metadata ETL Types
 
-Currently, we support metadata collections over a few widely used systems, here is an overview of built-in metadata ETL types:
+Currently, we support metadata collections over a few widely used systems. Here is an overview of built-in metadata ETL types:
 
 |Type|System|WhereHows ETL Job Name|Comments|
 |---|---|---|---|
@@ -17,28 +17,28 @@ Currently, we support metadata collections over a few widely used systems, here 
 |Lineage|Azkaban|AZKABAN_LINEAGE_METADATA_ETL|multi instance|
 
 <a name="step-by-step">
-# Step by Step Instruction
+# Step-by-Step Instructions
 
-#### 1. Add the Application/Database
+#### 1. Add the Application/Database.
 
-Register the application/database using the following API
+Register the application/database using the following APIs:
 
 - Application: [Add a new application](Backend-API#cfg-app-add)
 - Database: [Add a new database](Backend-API#cfg-db-add)
 
-#### 2. Fill in all the configurations of this job type
-- Add the job configurations through [API](Backend-API#etl-job-property)  as stated in <a href="#job-config">Connection & runtime environment configurations</a>
-- Add content related configurations through [API](Backend-API#filename-add) , [API](Backend-API#dataset-partition-pattern-add), [API](Backend-API#log-lineage-pattern-add) as stated in <a href="#job-config">Content related configurations</a>
+#### 2. Fill in all the configurations need for the job type.
+- Add the job configurations through [API](Backend-API#etl-job-property) as stated in <a href="#job-config">Connection and runtime environment configurations</a>
+- Add content related configurations through [API](Backend-API#filename-add), [API](Backend-API#dataset-partition-pattern-add), and [API](Backend-API#log-lineage-pattern-add) as stated in <a href="#job-config">Content related configurations</a>
 
-#### 3. Schedule the Metadata Etl Job
+#### 3. Schedule the Metadata ETL Job.
 Submit a scheduled metadata collection ETL job using the API:
 - [Add a new etl job](Backend-API#etl-job-post)
 
 <a name="job-config">
 # Connection & Runtime Environment Configurations
 ## Hadoop Dataset Metadata ETL
-Collect dataset metadata from hadoop.
-Not in real production environment, the machine that used to run this ETL job is usally different from the machine that is gateway to hadoop. So we need to copy the runnable jar file to remote machine, execute remotely and copy back the result.
+Collect dataset metadata from Hadoop.
+Not in real production environment, the machine that used to run this ETL job is usually different from the machine that is the gateway to Hadoop. So we need to copy the runnable JAR file to a remote machine, execute remotely, and copy back the result.
 
 
 List of properties in the wh_etl_job_property table that required for Hadoop dataset ETL process:
