@@ -17,7 +17,6 @@ And we run the WhereHows Service to collect metadata from these systems, so you 
   cd ~/wherehows;
   ./runfrontend;
 ```
-
 6. Open a browser, type: **http://localhost:9008**
 
 
