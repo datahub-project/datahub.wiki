@@ -88,10 +88,10 @@ gradle build
 * For IntelliJ
   * run ```gradle idea```
   * in IntelliJ "File -> Open" : WhereHows/build.gradle
-  * "File -> Project Structure -> Project -> Project language level" : 8 
-* For Eclipse: 
+  * "File -> Project Structure -> Project -> Project language level" : 8
+* For Eclipse:
   * run ```gradle eclipse```
-  * in Eclipse "File -> Import -> Gradle -> Gradle Project" 
+  * in Eclipse "File -> Import -> Gradle -> Gradle Project"
 
 # Set up your database
 Set up your MySQL service. Create all tables in the DDL folder.
@@ -112,22 +112,36 @@ GRANT ALL ON wherehows.* TO 'wherehows'
 ```
 * Run the [sql files][wherehows DDL] to create the required database tables.
 
+# Set up UI
+UI and backend services are independent services, so you can start each of them separately.
+
+UI services is a standard play web application, reference [play documentation](https://www.playframework.com/documentation) for more detail of how to run a play application.
+
+### Start the web application server
+Make sure your `web/conf/application.conf` file have the correct connection info for your mysql database. You can either edit it in your code or run with a specific configuration file location with '-Dconfig.file=$YOUR_CONFIG_FILE' option.
+
+```bash
+cd web
+$PLAY_HOME/play run
+```
+
+WhereHows application now is available at http://localhost:9000
+
+### Deploying the web application server
+```bash
+cd web
+gradle dist
+```
+The zip file is generated in target/universal.
+Copy the zip file to your target machine. Then run the script in `bin/wherehows`.
+
 
 # Set up backend
 ### Set up database
+Backend service is also a play application.
 
-Change the configuration file :
-backend-service/conf/application.conf
+Change the configuration file, fill in your connection info:
 backend-service/conf/database.conf
-
-Or set up these environment variables:
-* WHZ_DB_URL
-* WHZ_DB_USERNAME
-* WHZ_DB_PASSWORD
-* WHZ_DB_HOST
-
-Check your environment variables:
-```env | grep WHZ```
 
 ### Start the backend server
 ```bash
@@ -140,46 +154,15 @@ $PLAY_HOME/play run
 gradle build;
 gradle dist;
 ```
-
-Copy the target/universal/backend-service-1.0-SNAPSHOT.zip to your target machine and unzip it.
-Then run the shell script in
-target/universal/stage/bin/backend-service -Dhttp.port=19001
+The zip file is generated in target/universal.
+Copy the zip file to your target machine. Then run the script in `bin/backend-service`.
 
 ### Add jobs
 All backend jobs need to set up the connection/security configurations. Refer to [Set Up A New Job](#Set-Up-New-Jobs).
-
-# Set up UI
-UI and backend services are independent services, so you can start each of them separately.
-### Start the web application server
-```bash
-cd web
-$PLAY_HOME/play run
-```
-
-Open http://localhost:9000 in your browser
-
-You can change the default port by using:
-```bash
-$PLAY_HOME/play "run $PORT"
-```
-
-You can use the alternative configuration file by using:
-```bash
-$PLAY_HOME/play -Dconfig.file=$YOUR_CONFIG_FILE run
-```
-
-### Deploying the web application server
-```bash
-cd web
-$PLAY_HOME/play clean stage
-$PLAY_HOME/play dist
-```
-The zip file is generated in target/universal.
 
 
 [Set-Up-A-New-Job]: Set-Up-A-New-Job
 [contributing_guide]: Contributing
 [gradle]: https://gradle.org/gradle-download/
 [play]: https://playframework.com/download#older-versions
-
 [wherehows DDL]: https://github.com/linkedin/WhereHows/tree/master/data-model/DDL
