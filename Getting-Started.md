@@ -60,7 +60,7 @@ You may also see the following warning in the compile log, but it can be ignored
 
 ### Download source code
 
-Clone the [WhereHows][wherehows] source code
+Clone the [WhereHows](https://github.com/linkedin/WhereHows.git) source code
 ```
 git clone https://github.com/linkedin/WhereHows.git
 ```
@@ -181,6 +181,5 @@ The zip file is generated in target/universal.
 [contributing_guide]: Contributing
 [gradle]: https://gradle.org/gradle-download/
 [play]: https://playframework.com/download#older-versions
-[wherehows]: https://gitli.corp.linkedin.com/wherehows/wherehows-open-source/source/74c0029acd2a6c6b84c1cefbc0da1315a1bf2369:
 
-[wherehows DDL]: https://gitli.corp.linkedin.com/wherehows/wherehows-open-source/source/e38be5f98149921fdfab86458f41367184a459b2:data-model/DDL
+[wherehows DDL]: https://github.com/linkedin/WhereHows/tree/master/data-model/DDL
