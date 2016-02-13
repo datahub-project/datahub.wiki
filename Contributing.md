@@ -1,6 +1,6 @@
 
 
-We always welcome contributions to help make WhereHows better. Please take a moment to read this document if you would like to contribute.
+We always welcome contributions to help make WhereHows better. Take a moment to read this document if you would like to contribute.
 
 # Reporting issues
 We use Github issues to track bug reports, feature requests, and submitting pull requests.
@@ -15,7 +15,7 @@ If you find a bug:
 
 ### Submitting a Pull Request (PR)
 
-Before you submit your Pull Request (PR) consider the following guidelines:
+Before you submit your Pull Request (PR), consider the following guidelines:
 * Search Github for an open or closed PR that relates to your submission. You
 * don't want to duplicate effort.
 * Make your changes in a new branch:
@@ -28,14 +28,14 @@ git checkout -b my-fix-branch master
 ```bash
 git commit -a
 ```
-Node: the optional commit `-a` command line option will
+Note: The optional commit `-a` command-line option will
 automatically "add" and "rm" edited files.
 * Push your branch to GitHub:
 ```bash
 git push origin my-fix-branch
 ```
 * In GitHub, send a pull request to `Wherehows:master`
-* If we suggest changes then:
+* If we suggest changes, then:
     * Make the required updates.
     * Re-run the test suite
     * Rebase your branch and force push to your GitHub repository
@@ -48,7 +48,7 @@ git push origin my-fix-branch
 That's it! Thank you for your contribution!
 
 ### After your pull request is merged
-After you pull request is merged, you can safely delete your branch and pull the
+After your pull request is merged, you can safely delete your branch and pull the
 changes from the main (upstream) repository:
 * Delete the remote branch on GitHub either through the GitHub web UI or your local shell as follows:
 ```bash
@@ -72,7 +72,7 @@ git pull --ff upstream master
 
 ### Commit Message Format
 Each commit message consists of a **header**, a **body** and a **footer**. The
-header has a special formation that includes a **type**, a **scope** and a
+header has a special formation that includes a **type**, a **scope**, and a
 **subject**:
 ```
 <type>: <subject>
@@ -85,7 +85,7 @@ The **header** is mandatory.
 
 Any line of the commit message cannot be longer than 88 characters!
 This allows the message to be easier to read on GitHub as well as in various
-git tools.
+Git tools.
 
 ### Revert
 If the commit reverts a previous commit, it should begin with `revert:`,
@@ -97,16 +97,16 @@ reverted.
 Must be one of the following:
 * **feat**: A new feature
 * **fix**: A bug fix
-* **docs**: Documentaton changes only
-* **style**: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)
-* **refactor**: A code change that neither fixes a bog nor adds a feature
+* **docs**: Documentation changes only
+* **style**: Changes that do not affect the meaning of the code (whitespace, formatting, missing semicolons, etc.)
+* **refactor**: A code change that neither fixes a bug nor adds a feature
 * **test**: Adding missing tests
-* **chore**: Changes to the build process or auxiliary tools and libraries such as documentation generation.
+* **chore**: Changes to the build process or auxiliary tools and libraries, such as documentation generation
 
 ### Subject
-The subject contains succinct description of the change:
+The subject contains a succinct description of the change:
 * use the imperative, present tense: "change" not "changed" nor "changes"
-* don't capitalize first letter
+* don't capitalize the first letter
 * no dot(.) at the end
 
 ### Body
@@ -115,11 +115,11 @@ Just as in the **subject**, use the imperative, present tense: "change" not
 and contrast this with previous behavior.
 
 ### Footer
-The footer should contain any information about **Breaking Changes** and is
+The footer should contain any information about **Breaking Changes**, and is
 also the place to reference GitHub issues that this commit **Closes**.
 
 **Breaking Changes** should start with the words `BREAKING CHANGE:` with a
-space or two newlines. The rest of the commit message is then used for this.
+space or two new lines. The rest of the commit message is then used for this.
 
 [cmc]: Commit-Message-Conventions
 [gradle]: https://gradle.org/gradle-download/
