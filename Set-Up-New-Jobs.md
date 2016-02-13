@@ -27,8 +27,8 @@ Register the application/database using the following APIs:
 - Database: [Add a new database](Backend-API#cfg-db-add)
 
 #### 2. Fill in all the configurations needed for the job type.
-- Add the job configurations through [API](Backend-API#etl-job-property) as stated in <a href="#job-config">Connection and runtime environment configurations</a>
-- Add content related configurations through [API](Backend-API#filename-add), [API](Backend-API#dataset-partition-pattern-add), and [API](Backend-API#log-lineage-pattern-add) as stated in <a href="#job-config">Content related configurations</a>
+- Add the job configurations through an [API](Backend-API#etl-job-property) as stated in <a href="#job-config">Connection and runtime environment configurations</a>
+- Add content related configurations through additional APIs: [API](Backend-API#filename-add), [API](Backend-API#dataset-partition-pattern-add), and [API](Backend-API#log-lineage-pattern-add) as stated in <a href="#job-config">Content related configurations</a>.
 
 #### 3. Schedule the Metadata ETL Job.
 Submit a scheduled metadata collection ETL job using the API:
@@ -149,7 +149,7 @@ In the AZKABAN_LINEAGE_METADATA_ETL job type, we need to use the following APIs 
   - Usage: log lineage pattern to extract lineage from logs
   - API: [Add a lineage log pattern](Backend-API#log-lineage-pattern-add)
 
-* Add log reference job id pattern
+* Add log reference job ID pattern
   - Example : *INFO - Starting Job = (job\d+\d+)*
   - Usage: patterns used to discover the Hadoop map-reduce job ID inside the log
   - API: [Add a job ID log pattern](Backend-API#log-job-id-pattern-add)
