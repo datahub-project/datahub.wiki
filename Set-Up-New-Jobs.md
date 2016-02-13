@@ -10,11 +10,11 @@ Currently, we support metadata collections over a few widely used systems. Here 
 
 |Type|System|WhereHows ETL Job Name|Comments|
 |---|---|---|---|
-|Dataset|Hadoop|HADOOP_DATASET_METADATA_ETL|support white list of datasets|
+|Dataset|Hadoop|HADOOP_DATASET_METADATA_ETL|support whitelist of datasets|
 ||Teradata|TERADATA_DATASET_METADATA_ETL|all tables|
-|Execution|Azkaban|AZKABAN_EXECUTION_METADATA_ETL|multi instance|
-||Oozie|OOZIE_EXECUTION_METADATA_ETL|multi instance|
-|Lineage|Azkaban|AZKABAN_LINEAGE_METADATA_ETL|multi instance|
+|Execution|Azkaban|AZKABAN_EXECUTION_METADATA_ETL|multi-instance|
+||Oozie|OOZIE_EXECUTION_METADATA_ETL|multi-instance|
+|Lineage|Azkaban|AZKABAN_LINEAGE_METADATA_ETL|multi-instance|
 
 <a name="step-by-step">
 # Step-by-Step Instructions
@@ -27,12 +27,12 @@ Register the application/database using the following APIs:
 - Database: [Add a new database](Backend-API#cfg-db-add)
 
 #### 2. Fill in all the configurations needed for the job type.
-- Add the job configurations through an [API](Backend-API#etl-job-property) as stated in <a href="#job-config">Connection and runtime environment configurations</a>
-- Add content related configurations through additional APIs: [API](Backend-API#filename-add), [API](Backend-API#dataset-partition-pattern-add), and [API](Backend-API#log-lineage-pattern-add) as stated in <a href="#job-config">Content related configurations</a>.
+- Add the job configurations through the [ETL job property API](Backend-API#etl-job-property) as stated in <a href="#job-config">Connection and runtime environment configurations</a>
+- Add content related configurations through additional APIs: [Filename add API](Backend-API#filename-add), [Dataset partition pattern add API](Backend-API#dataset-partition-pattern-add), and [Log lineage pattern add API](Backend-API#log-lineage-pattern-add) as stated in <a href="#job-config">Content related configurations</a>.
 
 #### 3. Schedule the Metadata ETL Job.
 Submit a scheduled metadata collection ETL job using the API:
-- [Add a new etl job](Backend-API#etl-job-post)
+- [Add a new ETL job](Backend-API#etl-job-post)
 
 <a name="job-config">
 # Connection & Runtime Environment Configurations
