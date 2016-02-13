@@ -51,13 +51,13 @@
 ## Datatsets
 
 <a name="datasets-by-urn" />
-### Datasets By Urn
+### Datasets By URN
 ##### Accepted Query Params
 | Name | Function | Default | Required |
 |:--|---|---|:--:|
 | size | Page Size | 10 | Y |
 | page | Page | 1 | Y |
-| urn | Urn to search |  | Y |
+| urn | URN to search |  | Y |
 
 ##### Example
 ```bash
@@ -157,7 +157,7 @@ curl $WHEREHOWS_URL/api/v1/datasets/:datasetId/columns/:columnId/comments
 <a name="dataset-column-comments-similar" />
 #### Similar Dataset Column Comments
 The endpoint provides a list of comments that belong to columns of a similar
-name. This can be helpful in the re-use of comments. Allowing Datasets that
+name. This can be helpful in the re-use of comments. Allows Datasets that
 share a field (or Foreign Key) to pass comments along to that datasets column.
 
 ##### Example
@@ -515,7 +515,7 @@ curl $WHEREHOWS_URL/api/v1/metrics/:id
 <a name="metric-update" />
 ### Updating Metrics
 
-This api allows for full or partial update of fields within a specific metric.
+This API allows for full or partial update of fields within a specific metric.
 
 ##### Required Headers
 | Name | Function |
@@ -590,7 +590,7 @@ This api allows for full or partial update of fields within a specific metric.
 ```
 
 <a name="metric-watch-delete" />
-#### Un-watch Metric
+#### Unwatch Metric
 ##### Example
 ```javascript
 (function($){
@@ -642,7 +642,7 @@ curl $WHEREHOWS_URL/api/v1/flows/:application/:project?page=1&size=5
 ```
 
 <a name="flows-by-application-project-flow" />
-### Flows by Application, Project and Flow
+### Flows by Application, Project, and Flow
 
 ##### Accepted Query Parameters
 | name | function | default | required |
@@ -661,7 +661,7 @@ curl $WHEREHOWS_URL/api/v1/flows/:application/:project/:flow?page=1&size=5
 <a name="search-auto-complete" />
 ### Search Auto-complete
 
-Returns list of datasets, metrics and flows for auto-complete
+Returns list of datasets, metrics, and flows for auto-complete
 
 ##### Example
 ```bash
