@@ -26,7 +26,7 @@ Register the application/database using the following APIs:
 - Application: [Add a new application](Backend-API#cfg-app-add)
 - Database: [Add a new database](Backend-API#cfg-db-add)
 
-#### 2. Fill in all the configurations need for the job type.
+#### 2. Fill in all the configurations needed for the job type.
 - Add the job configurations through [API](Backend-API#etl-job-property) as stated in <a href="#job-config">Connection and runtime environment configurations</a>
 - Add content related configurations through [API](Backend-API#filename-add), [API](Backend-API#dataset-partition-pattern-add), and [API](Backend-API#log-lineage-pattern-add) as stated in <a href="#job-config">Content related configurations</a>
 
