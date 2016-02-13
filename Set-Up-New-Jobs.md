@@ -28,7 +28,7 @@ Register the application/database using the following APIs:
 
 #### 2. Fill in all the configurations needed for the job type.
 - Add the job configurations through the [ETL job property API](Backend-API#etl-job-property) as stated in <a href="#job-config">Connection and runtime environment configurations</a>
-- Add content related configurations through additional APIs: [Filename add API](Backend-API#filename-add), [Dataset partition pattern add API](Backend-API#dataset-partition-pattern-add), and [Log lineage pattern add API](Backend-API#log-lineage-pattern-add) as stated in <a href="#job-config">Content related configurations</a>.
+- Add content related configurations through additional APIs: [Add a filename](Backend-API#filename-add), [Add a dataset partition pattern](Backend-API#dataset-partition-pattern-add), and [Add a log lineage pattern](Backend-API#log-lineage-pattern-add) as stated in <a href="#job-config">Content related configurations</a>.
 
 #### 3. Schedule the Metadata ETL Job.
 Submit a scheduled metadata collection ETL job using the API:
