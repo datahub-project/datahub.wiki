@@ -37,107 +37,106 @@ Submit a scheduled metadata collection ETL job using the API:
 <a name="job-config">
 # Connection & Runtime Environment Configurations
 ## Hadoop Dataset Metadata ETL
-Collect dataset metadata from Hadoop.
-Not in real production environment, the machine that used to run this ETL job is usually different from the machine that is the gateway to Hadoop. So we need to copy the runnable JAR file to a remote machine, execute remotely, and copy back the result.
+Collects dataset metadata from Hadoop.
+Note: In a real production environment, the machine used to run this ETL job is usually different from the machine that is the gateway to Hadoop. So we need to copy the runnable JAR file to a remote machine, execute remotely, and copy back the result.
 
 
-List of properties in the wh_etl_job_property table that required for Hadoop dataset ETL process:
+List of properties in the wh_etl_job_property table that are required for the Hadoop dataset ETL process:
 
 | configuration key | description|
 |---|---|
 | hdfs.cluster | cluster name|
-| hdfs.remote.machine | remote hadoop gateway machine name (could be localhost) |
-|hdfs.private_key_location | private key used to login into remote machine |
-|hdfs.remote.jar|jar file location on remote machine|
-|hdfs.remote.user|user to login on remote machine|
-|hdfs.remote.raw_metadata|metadata json file location on remote machine|
-|hdfs.remote.sample|sample data csv file location on remote machine|
+| hdfs.remote.machine | remote Hadoop gateway machine name (could be localhost) |
+|hdfs.private_key_location | private key used to log in to the remote machine |
+|hdfs.remote.jar|JAR file location on the remote machine|
+|hdfs.remote.user|user login on remote machine|
+|hdfs.remote.raw_metadata|metadata JSON file location on remote machine|
+|hdfs.remote.sample|sample data CSV file location on remote machine|
 |hdfs.local.field_metadata|place to store field metadata file|
-|hdfs.local.metadata|place to store metadata csv file|
-|hdfs.local.raw_metadata|place to store metadata json file|
+|hdfs.local.metadata|place to store metadata CSV file|
+|hdfs.local.raw_metadata|place to store metadata JSON file|
 |hdfs.local.sample|place to store sample file|
-|hdfs.white_list|the white list of folder to collect metadata|
-|hdfs.num_of_thread|optional. number of thread you want to scrape the hdfs|
+|hdfs.white_list|the whitelist of folder to collect metadata|
+|hdfs.num_of_thread|optional. number of threads you want to scrape the HDFS|
 
 
 ## Teradata Dataset Metadata ETL
-Collect dataset metadata from teradata
+Collects dataset metadata from Teradata.
 
 List of properties required for the ETL process:
 
 | configuration key | description   |
 |---                |---            |
-|teradata.databases|the databases that will be collected, common separated e.g. financial,manufacturing|
-|teradata.db.driver|teradata database driver e.g. com.teradata.jdbc.TeraDriver|
-|teradata.db.jdbc.url|teradata database jdbc url (not including username and password) e.g. jdbc:teradata://localhost/DBS_PORT=1025|
-|teradata.db.username| teradata database user name |
-|teradata.db.password| teradata database password |
+|teradata.databases|the databases that will be collected, comma separated, e.g., financial,manufacturing|
+|teradata.db.driver|Teradata database driver, e.g., com.teradata.jdbc.TeraDriver|
+|teradata.db.jdbc.url|Teradata database JDBC URL (not including username and password), e.g., jdbc:teradata://localhost/DBS_PORT=1025|
+|teradata.db.username| Teradata database username |
+|teradata.db.password| Teradata database password |
 |teradata.default_database|default database for connection|
-|teradata.field_metadata|place to store the field metadata csv file  e.g. var/tmp/wherehows/field_metadata |
-|teradata.log|place to store the log file e.g. /var/tmp/wherehows/teradata_log |
-|teradata.metadata|place to store metadata csv file|
-|teradata.sample.skip.list| the tables you want to skip for sample data collecting (e.g. for security reason)|
+|teradata.field_metadata|place to store the field metadata CSV file, e.g., var/tmp/wherehows/field_metadata |
+|teradata.log|place to store the log file, e.g., /var/tmp/wherehows/teradata_log |
+|teradata.metadata|place to store metadata CSV file|
+|teradata.sample.skip.list| the tables you want to skip for sample data collecting (e.g., for security reasons)|
 |teradata.sample_output|place to store sample data file|
 |teradata.schema_output|place to store schema data file|
 
 ## Azkaban Execution Metadata ETL
-Collect Azkaban flows/jobs definitions, dags, executions, owners and schedules.
+Collects Azkaban flows/jobs definitions, DAGs, executions, owners, and schedules.
 
 List of properties required for the ETL process:
 
 | configuration key | description   |
 |---                |---            |
-| az.db.driver      |azkaban database driver, i.e. com.mysql.jdbc.Driver|
-| az.db.jdbc.url    | azkaban database jdbc url (not including username and password), e.g. jdbc:mysql://localhost:3306/azkaban|
-|az.db.password     | azkaban database password|
-|az.db.username     |azkaban database username|
+| az.db.driver      |Azkaban database driver, e.g., com.mysql.jdbc.Driver|
+| az.db.jdbc.url    | Azkaban database JDBC URL (not including username and password), e.g., jdbc:mysql://localhost:3306/azkaban|
+|az.db.password     | Azkaban database password|
+|az.db.username     |Azkaban database username|
 |az.exec_etl.lookback_period.in.minutes|lookback period in minutes for executions|
 
 ## Oozie Execution Metadta ETL
-Collect Oozie workflow/coordinate jobs/actions dags, executions, owners and schedules.
+Collects Oozie workflow/coordinate jobs/actions dags, executions, owners and schedules.
 
 List of properties required for the ETL process:
 
 | configuration key | description   |
 |---                |---            |
-|oz.db.driver       |oozie database driver, i.e. com.mysql.jdbc.Driver|                          |oz.db.jdbc.url     |oozie database jdbc url (not including username and password), e.g. jdbc:mysql://localhost:3306/oozie|
-|oz.db.password     |oozie database password|
-| oz.db.username    |oozie database username|
-| oz.exec_etl.lookback_period.in.minutes|lookback period in minutes for executions|
+|oz.db.driver       |Oozie database driver, e.g., com.mysql.jdbc.Driver|                          
+|oz.db.jdbc.url     |oozie database jdbc url (not including username and password), e.g., jdbc:mysql://localhost:3306/oozie|
+|oz.db.password     |Oozie database password|
+|oz.db.username     |Oozie database username|
+|oz.exec_etl.lookback_period.in.minutes|lookback period in minutes for executions|
 
 
 ## Azkaban Lineage Metadata ETL
-Collect azkaban lineage metadata
+Collects Azkaban lineage metadata.
 
 List of properties required for the ETL process:
 
 | configuration key | description   |
 |---                |---            |
-|az.db.driver       |azkaban database driver, i.e. com.mysql.jdbc.Driver|
-|az.db.jdbc.url     |azkaban database jdbc url (not including username and password), e.g. jdbc:mysql://localhost:3306/azkaban|
-|az.db.password     |azkaban database password|
-|az.db.username     |azkaban database username|
-|az.default.hadoop.database.id|default hadoop cluster correspond to this azkaban instance|
-|az.hadoop.jobhistory.server.url|job history server that used to get the job configure file. e.g.: http://localhost:19888/ws/v1/history/mapreduce/jobs|
-|az.lineage.actor.timeout|time out for each thread, in seconds|
+|az.db.driver       |Azkaban database driver, e.g., com.mysql.jdbc.Driver|
+|az.db.jdbc.url     |Azkaban database JDBC URL (not including username and password), e.g., jdbc:mysql://localhost:3306/azkaban|
+|az.db.password     |Azkaban database password|
+|az.db.username     |Azkaban database username|
+|az.default.hadoop.database.id|default Hadoop cluster corresponding to this Azkaban instance|
+|az.hadoop.jobhistory.server.url|job history server used to get the job configuration file., e.g., http://localhost:19888/ws/v1/history/mapreduce/jobs|
+|az.lineage.actor.timeout|timeout for each thread, in seconds|
 |az.lineage_etl.lookback_period.in.minutes|lookback period in minutes for the jobs that will process for lineage mining|
-|az.server.password|optional. azkaban server password to get azkaban log. (default get from azkaban db)|
-|az.server.url|optional. azkaban server url to get azkaban log. (default get from azkaban db)|
-|az.server.username|optional. azkaban server username to get azkaban log. (default get from azkaban db)|
-|krb5.kdc|optional. used for login to hadoop namenode service (if you use kerberos)|
-|krb5.realm|optional. used for login to hadoop namenode service (if you use kerberos)|
+|az.server.password|optional. Azkaban server password to get Azkaban log. (default get from Azkaban db)|
+|az.server.url|optional. Azkaban server url to get Azkaban log. (default get from Azkaban db)|
+|az.server.username|optional. Azkaban server username to get Azkaban log. (default get from Azkaban db)|
+|krb5.kdc|optional. used to log in to Hadoop namenode service (if you use Kerberos)|
+|krb5.realm|optional. used to log in to Hadoop namenode service (if you use Kerberos)|
 
 
 <a name="content-config">
 # Content Related Configuration
-The ETL jobs will not only depends on the source system’s data model, but sometimes also depends on the source system’s data content. For example, Linkedin heavily use hour glass framework : [https://engineering.linkedin.com/datafu/datafus-hourglass-incremental-data-processing-hadoop](https://engineering.linkedin.com/datafu/datafus-hourglass-incremental-data-processing-hadoop)
+ETL jobs not only depend on the source system’s data model, but sometimes also depend on the source system’s data content. For example, LinkedIn heavily uses the hour glass framework: [https://engineering.linkedin.com/datafu/datafus-hourglass-incremental-data-processing-hadoop](https://engineering.linkedin.com/datafu/datafus-hourglass-incremental-data-processing-hadoop) to do incremental processing in Hadoop. Because we are mining some lineage and operation information from logs, we need to specify the log format in our system to capture that information.
 
-to do incremental processing in Hadoop. As we are mining some lineage and operation information from logs, we need to specify the log format in our system to capture those information.
-
-In the AZKABAN_LINEAGE_METADATA_ETL job type, we need to use the following APIs to add configuration for the patterns we want to extract.
+In the AZKABAN_LINEAGE_METADATA_ETL job type, we need to use the following APIs to add configurations for the patterns we want to extract.
 * Add filename pattern
   - Example: *(.)/part-m-\d+.avro*
-  - Usage: file name’s pattern to abstract from file level to directory level
+  - Usage: filename’s pattern to abstract from file level to directory level
   - API: [Add a filename pattern](Backend-API#filename-add)
 
 * Add dataset partition layout pattern
@@ -152,8 +151,8 @@ In the AZKABAN_LINEAGE_METADATA_ETL job type, we need to use the following APIs 
 
 * Add log reference job id pattern
   - Example : *INFO - Starting Job = (job\d+\d+)*
-  - Usage: patterns used to discover the Hadoop map-reduce job id inside log
-  - API: [Add a job id log pattern](Backend-API#log-job-id-pattern-add)
+  - Usage: patterns used to discover the Hadoop map-reduce job ID inside the log
+  - API: [Add a job ID log pattern](Backend-API#log-job-id-pattern-add)
 
 
-For some other parts, either because their pattern is not general enough or there is too much and too trivial to be customized, we didn’t abstract them out to table configuration. Instead, user will need to change jython scripts to fit in their requirement. For example, the rules to decide the parent group (a cluster of dataset) of a specific dataset.
+For some other parts, either because their pattern is not general enough, or there is too much and it is too trivial to be customized, we didn’t abstract them out to table configuration. Instead, you need to change Jython scripts to fit their requirements. For example, the rules to decide the parent group (a cluster of dataset) of a specific dataset.
