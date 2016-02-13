@@ -29,7 +29,7 @@
 <a name="dataset-get" />
 
 ## Dataset GET API
-Return information about dataset by dataset id or urn
+Return information about dataset by dataset ID or URN
 
 * **URL**
 
@@ -45,13 +45,13 @@ Return information about dataset by dataset id or urn
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-| datasetId | Dataset id |  | Y|
+| datasetId | Dataset ID |  | Y|
 
    or
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-| urn | Urn of dataset |  | Y|
+| urn | URN of dataset |  | Y|
 
 * **Success Response:**
 ```json
@@ -101,7 +101,7 @@ GET /dataset?urn=teradata:///DWH_TMP/DUMMY4
 <a name="dataset-post" />
 
 ## Dataset POST API
-Post one dataset record into wherehows metadata storage
+Post one dataset record into WhereHows metadata storage
 
 * **URL**
 
@@ -176,7 +176,7 @@ Return impact (downstream/upstream) jobs within specified days for a specified d
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-|urn | urn of dataset | |		Y|
+|urn | URN of dataset | |		Y|
 |cluster|	Cluster instance |	all clusters|	N|
 | instance | Application instance | all instances | N |
 | direction | Downstream or upstream | downstream | N |
@@ -247,14 +247,14 @@ or
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-|flowExecId	|Flow execution Id||		Y|
+|flowExecId	|Flow execution ID||		Y|
 |jobName|	Job name||		Y|
 
 or
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-| jobExecId| Job execution Id |  | Y|
+| jobExecId| Job execution ID |  | Y|
 
   **Optional:**
 
@@ -305,7 +305,7 @@ GET /lineage/job/exec/job?jobExecId=706130001
 <a name="lineage-post">
 
 ## Job Lineage POST API
-Post one job lineage records into wherehows metadata storage
+Post one job lineage records into WhereHows metadata storage
 
 * **URL**
 
@@ -641,7 +641,7 @@ with request body:
 
 <a name="dataset-partition-pattern-get">
 ## Dataset Partition Pattern GET API
-Get all dataset partition pattern
+Get all dataset partition patterns
 
 * **URL**
 
@@ -743,7 +743,7 @@ GET /pattern/partition
 
 <a name="dataset-partition-pattern-add">
 ## Dataset Partition Pattern POST API
-Add a new dataset partition pattern
+Add a new dataset partition patterns
 
 * **URL**
 
@@ -756,7 +756,7 @@ Add a new dataset partition pattern
 * **Data Params**
 
 
-   **Request body in json format:**
+   **Request body in JSON format:**
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
@@ -765,7 +765,7 @@ Add a new dataset partition pattern
 |leading_path_index|group index of abstract path in the regex||Y|
 |partition_index|group index of partition in the regex||Y|
 |second_partition_index|group index of second partition in the regex|null|N|
-|sort_id|order id that will apply the regex|AUTO incremental|Y|
+|sort_id|order ID that will apply the regex|AUTO incremental|Y|
 |partition_pattern_group|pattern type|||
 |comments|comments|null|N|
 
@@ -965,14 +965,14 @@ Add a new lineage pattern
 * **Data Params**
 
 
-   **Request body in json format:**
+   **Request body in JSON format:**
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
 | regex | regular expression of lineage |  | Y|
 |pattern_type|type of log||N|
-|database_type|e.g. hdfs, vodermont ||N|
-|operation_type|e.g. write, read|||
+|database_type|e.g., HDFS, Voldemort ||N|
+|operation_type|e.g., write, read|||
 |source_target_type|||Y|
 |dataset_index|dataset group index in the regex|null|N|
 |database_name_index|database name group index in the regex|null|N|
@@ -1055,7 +1055,7 @@ with request body:
 
 <a name="log-job-id-pattern-get">
 ## Log Job Id Pattern GET API
-Get all log job id patterns
+Get all log job ID patterns
 
 * **URL**
 
@@ -1114,7 +1114,7 @@ GET /pattern/jobid
 
 <a name="log-job-id-pattern-add">
 ## Log Job Id Pattern POST API
-Add a new log job id pattern
+Add a new log job ID pattern
 
 * **URL**
 
@@ -1131,7 +1131,7 @@ Add a new log job id pattern
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-| regex | regular expression of job id in log |  | Y|
+| regex | regular expression of job ID in log |  | Y|
 | pattern_type|type||N|
 |reference_job_id_index|group index of reference job in regex||Y|
 |is_active|active flag|1|N|
@@ -1231,7 +1231,7 @@ GET /cfg/apps
 ```
 
 ## Application GET API 2
-Get application information by application id
+Get application information by application ID
 * **URL**
 
   /cfg/app/id
@@ -1246,7 +1246,7 @@ Get application information by application id
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-| id | application id |  | Y|
+| id | application ID |  | Y|
 
 * **Success Response:**
 ```json
@@ -1353,16 +1353,16 @@ or
 * **Data Params**
 
 
-   **Request body in json format:**
+   **Request body in JSON format:**
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-| app_id | User assigned a unique application id |  | Y |
+| app_id | User assigned a unique application ID |  | Y |
 | app_code | Application code |  | Y |
 | description | Description of this application | | Y |
-| parent_app_id | the parent application id, for example the hadoop cluster application id  | 0 | N |
+| parent_app_id | the parent application ID, for example the Hadoop cluster application ID  | 0 | N |
 | app_status | application status | A | N |
-| uri | uri of the application | null | N |
+| uri | URI of the application | null | N |
 | short_connection_string | unique short connection string |  | Y |
 
 ** Example **
@@ -1481,7 +1481,7 @@ GET /cfg/dbs
 ```
 
 ## Database GET API 2
-Get database information by database id
+Get database information by database ID
 * **URL**
 
   /cfg/db/id
@@ -1496,7 +1496,7 @@ Get database information by database id
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-| id | database id |  | Y|
+| id | database ID |  | Y|
 
 * **Success Response:**
 ```json
@@ -1599,18 +1599,18 @@ or
 * **Data Params**
 
 
-   **Request body in json format:**
+   **Request body in JSON format:**
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-| db_id | User assigned a unique application id |  | Y |
+| db_id | User assigned a unique application ID |  | Y |
 | db_code | Database code |  | Y |
 | description | Description of this database | | Y |
 | cluster_size | Size of the cluster  | 0 | N |
 | short_connection_string | unique short connection string |  | Y |
 | associated_data_centers | Number of associated data centers | 0 | N |
 | replication_role | MASTER or SLAVE or BOTH or Primary | null | N |
-| uri | uri of the application | null | N |
+| uri | URI of the application | null | N |
 
 ** Example **
 ```json
@@ -1728,7 +1728,7 @@ GET /etls
 ```
 
 ##ETL Job GET API 2
-Return information about dataset by dataset id or urn
+Return information about dataset by dataset ID or URN
 
 * **URL**
 
@@ -1744,7 +1744,7 @@ Return information about dataset by dataset id or urn
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
-| id | Etl job id |  | Y|
+| id | ETL job ID |  | Y|
 
 * **Success Response:**
 ```json
@@ -1794,17 +1794,17 @@ Submit a new scheduled ETL job
 * **Data Params**
 
 
-   **Request body in json format:**
+   **Request body in JSON format:**
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
 | wh_etl_job_name | WhereHows ETL job name |  | Y|
-| ref_id | Application or database id |  | Y|
+| ref_id | Application or database ID |  | Y|
 | cron_expr | cron expression of the job schedule |  | Y|
 | properties | key-value pair properties of the job |  | Y|
 | encrypted_property_keys | keys that need encrypted |  | N|
 | timeout | timeout for the job |  | N|
-| next_run | next run time in unix time | now | N|
+| next_run | next runtime in Unix time | now | N|
 | comments | user comments |  | Y|
 
 ** Example **
@@ -1869,7 +1869,7 @@ with request body:
 
 <a name="etl-job-control">
 ##ETL Job Control PUT API
-Deactivate a previous scheduled ETL job or re-activate a stopped ETL job or delete a ETL job
+Deactivate a previous scheduled ETL job or reactivate a stopped ETL job or delete an ETL job
 
 * **URL**
 
@@ -1881,12 +1881,12 @@ Deactivate a previous scheduled ETL job or re-activate a stopped ETL job or dele
 
 * **Data Params**
 
-   **Request body in json format:**
+   **Request body in JSON format:**
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
 | wh_etl_job_name | WhereHows ETL job name |  | Y|
-| ref_id | Application or database id |  | Y|
+| ref_id | Application or database ID |  | Y|
 | control | deactivate or activate or delete |  | Y|
 
 ** Example **
@@ -1931,7 +1931,7 @@ with request body:
 
 <a name="etl-job-schedule">
 ##ETL Job Schedule Update PUT API
-Update a ETL job schedule
+Update an ETL job schedule
 
 * **URL**
 
@@ -1943,12 +1943,12 @@ Update a ETL job schedule
 
 * **Data Params**
 
-   **Request body in json format:**
+   **Request body in JSON format:**
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
 | wh_etl_job_name | WhereHows ETL job name |  | Y|
-| ref_id | Application or database id |  | Y|
+| ref_id | Application or database ID |  | Y|
 | cron_expr | deactivate or activate or delete |  | Y|
 
    ** Example **
@@ -2005,12 +2005,12 @@ Update a job property
 
 * **Data Params**
 
-   **Request body in json format:**
+   **Request body in JSON format:**
 
 | Param Name | Description | Default | Required |
 | -----|-----| -----|:----:|
 | wh_etl_job_name | WhereHows ETL job name |  | Y|
-| ref_id | Application or database id |  | Y|
+| ref_id | Application or database ID |  | Y|
 | property_name | name of the property |  | Y|
 | property_value | value of the property |  | Y|
 | need_encrypted | true or false |  | N |
