@@ -141,7 +141,7 @@ Copy the zip file to your target machine. Then run the script in `bin/wherehows`
 Backend service is also a play application.
 
 Change the configuration file, fill in your connection info:
-backend-service/conf/database.conf
+`backend-service/conf/database.conf`
 
 ### Start the backend server
 ```bash
@@ -154,7 +154,7 @@ $PLAY_HOME/play run
 gradle build;
 gradle dist;
 ```
-The zip file is generated in target/universal.
+The zip file is generated in `target/universal`.
 Copy the zip file to your target machine. Then run the script in `bin/backend-service`.
 
 ### Add jobs
