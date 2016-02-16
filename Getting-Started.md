@@ -124,8 +124,8 @@ Make sure your `web/conf/application.conf` file have the correct connection info
 cd web
 $PLAY_HOME/play run
 ```
-
-WhereHows application now is available at http://localhost:9000
+WhereHows UI now is available at default: http://localhost:9000
+You may need to specify the port if you have address conflict. For example ```play run -Dhttp.port=9008``` will use port 9008 to serve UI. Detail reference [play tutorial](https://www.playframework.com/documentation/2.0/ProductionConfiguration)
 
 ### Deploying the web application server
 ```bash
@@ -148,6 +148,7 @@ Change the configuration file, fill in your connection info:
 cd backend-service
 $PLAY_HOME/play run
 ```
+Same as UI, you may need to customize the port by specify port parameter.
 
 ### Deploy
 ```bash
