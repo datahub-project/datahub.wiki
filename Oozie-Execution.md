@@ -1,4 +1,16 @@
-Collect Oozie execution information.
+Collect Oozie execution information, including workflow/coordinate jobs/actions dags, executions, owners and schedules.
+
+## Configuration
+List of properties required for the ETL process:
+
+| configuration key | description   |
+|---                |---            |
+|oz.db.driver       |Oozie database driver, e.g., com.mysql.jdbc.Driver|                          
+|oz.db.jdbc.url     |oozie database jdbc url (not including username and password), e.g., jdbc:mysql://localhost:3306/oozie|
+|oz.db.password     |Oozie database password|
+|oz.db.username     |Oozie database username|
+|oz.exec_etl.lookback_period.in.minutes|lookback period in minutes for executions|
+
 
 ## Extract
 Major related file: [OozieExtract.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/OozieExtract.py)

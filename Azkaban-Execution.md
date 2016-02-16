@@ -1,4 +1,16 @@
-Collect Azkaban execution information.
+Collect Azkaban execution information, including Azkaban flows/jobs definitions, DAGs, executions, owners, and schedules.
+
+## Configuration
+List of properties required for the ETL process:
+
+| configuration key | description   |
+|---                |---            |
+| az.db.driver      |Azkaban database driver, e.g., com.mysql.jdbc.Driver|
+| az.db.jdbc.url    | Azkaban database JDBC URL (not including username and password), e.g., jdbc:mysql://localhost:3306/azkaban|
+|az.db.password     | Azkaban database password|
+|az.db.username     |Azkaban database username|
+|az.exec_etl.lookback_period.in.minutes|lookback period in minutes for executions|
+
 
 ## Extract
 Major related file: [AzkabanExtract.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/AzkabanExtract.py)

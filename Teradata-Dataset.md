@@ -1,4 +1,23 @@
 Collect dataset metadata from Teradata.
+
+## configuration
+List of properties required for the ETL process:
+
+| configuration key | description   |
+|---                |---            |
+|teradata.databases|the databases that will be collected, comma separated, e.g., financial,manufacturing|
+|teradata.db.driver|Teradata database driver, e.g., com.teradata.jdbc.TeraDriver|
+|teradata.db.jdbc.url|Teradata database JDBC URL (not including username and password), e.g., jdbc:teradata://localhost/DBS_PORT=1025|
+|teradata.db.username| Teradata database username |
+|teradata.db.password| Teradata database password |
+|teradata.default_database|default database for connection|
+|teradata.field_metadata|place to store the field metadata CSV file, e.g., var/tmp/wherehows/field_metadata |
+|teradata.log|place to store the log file, e.g., /var/tmp/wherehows/teradata_log |
+|teradata.metadata|place to store metadata CSV file|
+|teradata.sample.skip.list| the tables you want to skip for sample data collecting (e.g., for security reasons)|
+|teradata.sample_output|place to store sample data file|
+|teradata.schema_output|place to store schema data file|
+
 ## Extract
 Major related file: [TeradataExtract.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/TeradataExtract.py)
 
