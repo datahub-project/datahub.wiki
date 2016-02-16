@@ -4,7 +4,7 @@ Collect dataset metadata from Hive.
 ## Extract
 Major related file: [HiveExtract.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/HiveExtract.py)
 
-Connect to Hive Metastore to get the Hive table/view information, and store it in a local JSON file.
+Connect to Hive Metastore to get the Hive table/view information and store it in a local JSON file.
 
 Major source tables: COLUMNS_V2, SERDE_PARAMS
 
