@@ -22,4 +22,5 @@ Additional derived information is added during the transform stage: hierarchy. T
 
 ## Load
 Major related files: [LdapLoad.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/LdapLoad.py)
+
 Loading from staging table into final table.
