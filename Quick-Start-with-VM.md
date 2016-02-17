@@ -8,36 +8,42 @@ And we run the WhereHows Service to collect metadata from these systems, so you 
 # Steps to exploring the WhereHows application
 1. Download and install the latest version of [VMware Player][vmplayer], for example VMware Player 12.0.
 
-2. Download the image of [WhereHows][WhereHows]
+2. Download the image of [WhereHows][WhereHows]. (Download all partitions of the VM)
 
-3. Start VM and run the image.
+3. Extract by using ```7za e WhereHows-VM.7z.001```
 
-4. Start WhereHows frontend service:
-    ```
-      cd ~/wherehows;
-      ./runfrontend;
-    ```
-5. Open a browser, type: **http://localhost:9008**
+4. Start VM and run the image. Check VM is running correctly as <a href="#check VM">reference</a>
 
+5. The WhereHows frontend service should auto start. Open a browser, type: **http://localhost:9008**
+
+6. Have fun!
 
 # Steps to start the backend service
 1. Start the WhereHows Backend Service:
 
     ```
-    cd wherehows;
-    nohup ./runbackend &;
+    cd ~/wherehows;
+    ./runbackend;
     ```
-2. There are already some jobs set up in VM. You can also add new jobs following the instruction in [Set Up New Jobs](Set-Up-New-Jobs).
+2. There are already some jobs set up in VM. You can also add new jobs following the instruction in [Set Up New Metadata ETL Jobs](Set Up New Metadata ETL Jobs).
 
-3. If you want to start the Teradata metadata ETL job, you need to set up a Teradata VM.
+3. If you want to start the Teradata metadata ETL job, you need to first set up a Teradata VM.
 
   a. Download the image of [Teradata][Teradata]. (TDExpress15.00.02_Sles11_40GB is a good choice as it contains some sample data.)
 
   b. Start a VM of Teradata following the Teradata instructions.
 
-  c. Add the Teradata configuration through [Backend API](Backend-API#etl-job-property).
+  c. Add the Teradata configuration as [Teradata ETL instruction](Teradata-Dataset). (We already have some sample configuration in VM, you need to change to your configuration).
+  
+  d. Schedule the job through [etl-job-schedule API](Backend-API#etl-job-schedule). 
+  
+  e. After the job finished, check the result from UI.
 
-4. To make sure all the Hadoop services are running, refer to /root/bin/enable-all-hadoop-service.sh
+4. To test whether the backend service have run successfully, you can add some dataset to hdfs (in avro format) and/or run some pig/hive/mapreduce jobs that read/write to some datasets. Run correspond jobs again and check UI.
+
+<a name="check VM"/>
+# Appendix: Check all service running on VM correctly
+To make sure all the Hadoop services are running, refer to /root/bin/enable-all-hadoop-service.sh
 ```
 chkconfig mysqld on
 
@@ -54,6 +60,7 @@ chkconfig hive-metastore  on
 chkconfig hive-server2 on
 chkconfig zookeeper-server on
 chkconfig azkaban on
+chkconfig wherehows-frontend on
 
 chkconfig cloudera-scm-agent off
 chkconfig cloudera-scm-server off
