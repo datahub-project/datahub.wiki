@@ -106,9 +106,15 @@ CREATE DATABASE wherehows
 
 * Create a new database user "wherehows" with the password set as "wherehows". Grant all privileges for the "wherehows" database to this user.
 ```bash
-CREATE USER 'wherehows';
-SET PASSWORD FOR 'wherehows' = PASSWORD('wherehows');
-GRANT ALL ON wherehows.* TO 'wherehows'
+CREATE USER 'wherehows'@'localhost' IDENTIFIED BY 'wherehows';
+CREATE USER 'wherehows'@'%' IDENTIFIED BY 'wherehows';
+GRANT ALL ON wherehows.* TO 'wherehows'@'wherehows';
+GRANT ALL ON wherehows.* TO 'wherehows'@'%';
+
+CREATE USER 'wherehows_ro'@'localhost' IDENTIFIED BY 'readmetadata';
+CREATE USER 'wherehows_ro'@'%' IDENTIFIED BY 'readmetadata';
+GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'localhost';
+GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'%';
 ```
 * Run the [sql files][wherehows DDL] to create the required database tables.
 
@@ -159,7 +165,7 @@ The zip file is generated in `target/universal`.
 Copy the zip file to your target machine. Then run the script in `bin/backend-service`.
 
 ### Add jobs
-All backend jobs need to set up the connection/security configurations. Refer to [Set Up A New Job](#Set-Up-New-Jobs).
+All backend jobs need to set up the connection/security configurations. Refer to [Set Up New Metadata ETL Jobs](#Set-Up-New-Metadata-ETL-Jobs).
 
 
 [Set-Up-A-New-Job]: Set-Up-A-New-Job

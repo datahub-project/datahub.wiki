@@ -17,10 +17,10 @@
 ### Metadata ETL Types
 * [HDFS Dataset](Hdfs-Dataset)
 * [Teradata Dataset](Teradata-dataset)
-* [Hive Dataset](Hive-Dataset)
 * [Lineage](Lineage)
 * [Azkaban Execution](Azkaban-Execution)
 * [Oozie Execution](Oozie-Execution)
+* [Hive Dataset](Hive-Dataset)
 * [HDFS Dataset Ownership](Hdfs-Dataset-Ownership-Metadata-ETL)
 * [LDAP Directory](Ldap-Directory-Metadata-ETL)
 * [Git Commit History](Git-Commit-Metadata-ETL)
