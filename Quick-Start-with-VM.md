@@ -12,7 +12,7 @@ And we run the WhereHows Service to collect metadata from these systems, so you 
 
 3. Extract by using ```7za e WhereHows-VM.7z.001```
 
-4. Start VM and run the image. Check VM is running correctly as <a href="#check VM">reference</a>
+4. Start VM and run the image. Check VM is running correctly following <a href="#check-VM">appendix</a>
 
 5. The WhereHows frontend service should auto start. Open a browser, type: **http://localhost:9008**
 
@@ -41,7 +41,7 @@ And we run the WhereHows Service to collect metadata from these systems, so you 
 
 4. To test whether the backend service have run successfully, you can add some dataset to hdfs (in avro format) and/or run some pig/hive/mapreduce jobs that read/write to some datasets. Run correspond jobs again and check UI.
 
-<a name="check VM"/>
+<a name="check-VM" />
 # Appendix: Check all service running on VM correctly
 To make sure all the Hadoop services are running, refer to /root/bin/enable-all-hadoop-service.sh
 ```
@@ -67,8 +67,6 @@ chkconfig cloudera-scm-server off
 ```
 
 ## Enjoy!
-
-
 [VMPlayer]: https://www.vmware.com/products/player
 [WhereHows]: https://linkedin.box.com/wherehows-demo-in-cloudera-vm
 [Teradata]: https://downloads.teradata.com/download/database/teradata-express-for-vmware-player
