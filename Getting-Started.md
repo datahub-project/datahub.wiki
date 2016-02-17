@@ -108,7 +108,10 @@ CREATE DATABASE wherehows
 ```bash
 CREATE USER 'wherehows';
 SET PASSWORD FOR 'wherehows' = PASSWORD('wherehows');
-GRANT ALL ON wherehows.* TO 'wherehows'
+GRANT ALL ON wherehows.* TO 'wherehows'@'localhost';
+CREATE USER 'wherehows_ro';
+SET PASSWORD FOR 'wherehows_ro' = PASSWORD('readmetadata');
+GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'%';
 ```
 * Run the [sql files][wherehows DDL] to create the required database tables.
 
