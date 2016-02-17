@@ -108,7 +108,7 @@ CREATE DATABASE wherehows
 ```bash
 CREATE USER 'wherehows';
 SET PASSWORD FOR 'wherehows' = PASSWORD('wherehows');
-GRANT ALL ON wherehows.* TO 'wherehows'@'localhost';
+GRANT ALL ON wherehows.* TO 'wherehows'@'%';
 CREATE USER 'wherehows_ro';
 SET PASSWORD FOR 'wherehows_ro' = PASSWORD('readmetadata');
 GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'%';
