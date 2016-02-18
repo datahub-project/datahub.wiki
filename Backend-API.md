@@ -1951,7 +1951,7 @@ Update an ETL job schedule
 | ref_id | Application or database ID |  | Y|
 | cron_expr | deactivate or activate or delete |  | Y|
 
-   ** Example **
+   **Example**
 ```json
 {
     "wh_etl_job_name": "OOZIE_EXECUTION_METADATA_ETL",
@@ -2006,12 +2006,12 @@ Update a job property
 | property_value | value of the property |  | Y|
 | need_encrypted | true or false |  | N |
 
-\* If **need_encrypted=true**, an encryption key will be fetched from the location specified in ETL property table by property_name=**wherehows.encrypt.master.key.loc** or the default location at **~/.wherehows/master_key**. 
+\* If **need_encrypted=true**, an encryption key will be fetched from the location specified in ETL property table by property_name=**wherehows.encrypt.master.key.loc** or the default location at **~/.wherehows/master_key**.
 
-Usually this option is set to true when storing passwords or connection tokens. 
+Usually this option is set to true when storing passwords or connection tokens.
 This encryption key file is not checked in to GitHub or included in Play distribution zip file.
 Please maintain this file manually and keep the file system permission as rw------- or 0600
- 
+
    **Example:**
 
 ```json
@@ -2042,12 +2042,5 @@ Please maintain this file manually and keep the file system permission as rw----
 
 * **Sample Call:**
 ```
-curl -H "Content-Type: application/json" -d '{"wh_etl_job_name":"OOZIE_EXECUTION_METADATA_ETL","ref_id":102,"property_name":"xxxyyyzzz","property_value":"1001","need_encrypted":true}' http://localhost:19001/etl/property -X PUT
+curl -H "Content-Type: application/json" -X PUT -d '{"wh_etl_job_name": "OOZIE_EXECUTION_METADATA_ETL", "ref_id": 102, "property_name": "oz.exec_etl.lookback_period.in.minutes", "property_value": "1001", "need_encrypted": true}' http://localhost:19001/etl/property
 ```
-
-
-***
-
-A one liner cURL example:
- 
-```curl -H 'Content-Type: application/json' -X PUT -d '{"wh_etl_job_name": "OOZIE_EXECUTION_METADATA_ETL", "ref_id": 102,  "property_name": "oz.exec_etl.lookback_period.in.minutes", "property_value": "1001", "need_encrypted": true}' http://localhost/etl/property```
