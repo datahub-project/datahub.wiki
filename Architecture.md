@@ -71,6 +71,7 @@ For example, WhereHows derived flow version: certain schedulers, such as Oozie, 
 
 ## Lineage ETL
 Lineage information refers to the dependency of jobs and datasets. It also includes some operation data, such as whether this is a read or write operation, and how many records it can read/write.
+
 [[media/lineage-ETL-flow.png]]
 
 ### How
