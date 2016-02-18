@@ -32,6 +32,7 @@ We first need to add these info in dictionary tables.
 #### 2. Fill in all the configurations needed for the job type.
 - Add the job configurations through the [ETL job property API](Backend-API#etl-job-property) as stated in each types pages in `Metadata ETL types` section.
 - Some ETL jobs need extra configurations setting. For example, lineage ETL needs adding content related configurations through additional APIs: [Add a filename](Backend-API#filename-add), [Add a dataset partition pattern](Backend-API#dataset-partition-pattern-add), and [Add a log lineage pattern](Backend-API#log-lineage-pattern-add) as stated in [Lineage page](Lineage).
+- Some of the properties need encryption. You need to place a file contained your master under a location and configure it through ```wherehows.encrypt.master.key.loc``` in wh_property table. Default location is ```~/.wherehows/master_key```.
 
 #### 3. Schedule the Metadata ETL Job.
 Submit a scheduled metadata collection ETL job using the API:

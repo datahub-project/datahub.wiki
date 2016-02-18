@@ -18,6 +18,7 @@ List of properties in the wh_etl_job_property table that are required for the Ha
 |hdfs.local.sample|place to store sample file|
 |hdfs.white_list|the whitelist of folder to collect metadata|
 |hdfs.num_of_thread|optional. number of threads you want to scrape the HDFS|
+|hdfs.file_path_regex_source_map|The map of file path regex and dataset source. e.g. [{"/data/tracking.*":"Kafka"},{"/data/retail.*":"Teradata"}]
 
 
 ## Extract

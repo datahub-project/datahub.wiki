@@ -6,14 +6,14 @@
 <a name="introduction">
 # Introduction
 
-WhereHows' most valuable feature is that it gathers information from different systems, integrating the data to mine it for insights. The more source systems it can collect, the higher value it brings.
+WhereHows' most valuable part is that it ingests information from different systems, integrating the data to mine it for insights. The more source systems it can collect, the higher value it brings.
 
-There are several built-in ETL types, which are only used to configure some connection and running environment information. After this is done, the user can start using WhereHows. See the details in [Set Up New Metadata ETL Jobs](Set-Up-New-Metadata-ETL-Jobs). A user can also push the data through an API or even create new ETL job types as needed.
+There are several built-in ETL types, which only need configure some connection and running environment information then they are good to go. See the details in [Set Up New Jobs](Set-Up-New-Jobs). A user can also push the data through an API or even create new ETL job types as needed.
 
 <a name="push">
 # Push data through API
 
-Because the ETL process can be highly customized, a user can create their own ETL process completely outside, and then push the result into WhereHows repository by using the post API. The benefit of using the API to integrate a new data source is that our system will reflect the data in real time. The common use case is when there is an external service that executes the ETL process, and posts the metadata once the ETL job is done or a milestone/checkpoint is reached.
+Because the ETL process can be highly customized, a user can do their own ETL process completely outside, and then push the result into WhereHows repository by using the post API. The benefit of using the API to integrate a new data source is that our system will reflect the data in real time. The common use case is when there is an external service that executes the ETL process, and posts the metadata once the ETL job is done or a milestone/checkpoint is reached.
 
 We provide Post APIs for Dataset and Lineage:
 
