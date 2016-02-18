@@ -1978,16 +1978,7 @@ Update an ETL job schedule
 
 * **Sample Call:**
 ```
-PUT /etl/schedule
-```
-
-with request body:
-```json
-{
-    "wh_etl_job_name": "OOZIE_EXECUTION_METADATA_ETL",
-    "ref_id": 102,
-    "cron_expr": "0 12 * * * ?"
-}
+curl -H "Content-Type: application/json" -d '{"wh_etl_job_name":"OOZIE_EXECUTION_METADATA_ETL","ref_id":102,"cron_expr":"0 12 * * * ?"}' http://localhost:19001/etl/schedule -X PUT
 ```
 
 
@@ -2046,16 +2037,5 @@ Update a job property
 
 * **Sample Call:**
 ```
-PUT /etl/property
-```
-
-with request body:
-```json
-{
-    "wh_etl_job_name": "OOZIE_EXECUTION_METADATA_ETL",
-    "ref_id": 102,
-    "property_name": "oz.exec_etl.lookback_period.in.minutes",
-    "property_value": "1001",
-    "need_encrypted": true
-}
+curl -H "Content-Type: application/json" -d '{"wh_etl_job_name":"OOZIE_EXECUTION_METADATA_ETL","ref_id":102,"property_name":"xxxyyyzzz","property_value":"1001","need_encrypted":true}' http://localhost:19001/etl/property -X PUT
 ```
