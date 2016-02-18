@@ -23,6 +23,9 @@ See Architecture for high level view of this process.
 
 Major related file: [lineage](https://github.com/linkedin/WhereHows/tree/master/metadata-etl/src/main/java/metadata/etl/lineage)
 
+## Security 
+In this lineage ETL process, you will need to communicate with hadoop job history nodes. If you have hadoop security setup, you need to make sure you have the right permission. There are templates of [krb5.conf](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/krb5.conf) and [gss-jaas.conf](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/gss-jaas.conf) files in our repository. You need to put them in the right location (one of the following : running directory, $WH_HOME, $USER_HOME/.kerboros, /var/tmp/.kerboros). 
+You may also use other authorization method as you needed.
 
 ## Content Related Configuration
 ETL jobs not only depend on the source system’s data model, but sometimes also depend on the source system’s data content. For example, LinkedIn heavily uses the hour glass framework: [https://engineering.linkedin.com/datafu/datafus-hourglass-incremental-data-processing-hadoop](https://engineering.linkedin.com/datafu/datafus-hourglass-incremental-data-processing-hadoop) to do incremental processing in Hadoop. Because we are mining some lineage and operation information from logs, we need to specify the log format in our system to capture that information.
