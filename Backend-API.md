@@ -603,7 +603,7 @@ Add a new filename pattern
 | -----|-----| -----|:----:|
 | regex | regular expression of filename |  | Y|
 
-** Example **
+**Example**
 ```json
 {
     "regex": "(.*)/partition-m-\d+\.avro"
@@ -770,7 +770,7 @@ Add a new dataset partition patterns
 |comments|comments|null|N|
 
 
-** Example **
+**Example**
 ```json
 {
   "regex": "(.*)/daily/(d{4}/d{2}/d{2}).*",
@@ -987,7 +987,7 @@ Add a new lineage pattern
 |comments|comments|null|N|
 
 
-** Example **
+**Example**
 ```json
 {
   "pattern_type": "pig log",
@@ -1137,7 +1137,7 @@ Add a new log job ID pattern
 |is_active|active flag|1|N|
 |comments|comments|null|N|
 
-** Example **
+**Example**
 ```json
 {
       "pattern_type": "pig",
@@ -1365,7 +1365,7 @@ or
 | uri | URI of the application | null | N |
 | short_connection_string | unique short connection string |  | Y |
 
-** Example **
+**Example**
 ```json
     {
       "app_id": 103,
@@ -1612,7 +1612,7 @@ or
 | replication_role | MASTER or SLAVE or BOTH or Primary | null | N |
 | uri | URI of the application | null | N |
 
-** Example **
+**Example**
 ```json
     {
       "db_id": 10001,
@@ -1807,7 +1807,7 @@ Submit a new scheduled ETL job
 | next_run | next runtime in Unix time | now | N|
 | comments | user comments |  | Y|
 
-** Example **
+**Example**
 ```json
 {
     "wh_etl_job_name": "OOZIE_EXECUTION_METADATA_ETL",
@@ -1889,7 +1889,7 @@ Deactivate a previous scheduled ETL job or reactivate a stopped ETL job or delet
 | ref_id | Application or database ID |  | Y|
 | control | deactivate or activate or delete |  | Y|
 
-** Example **
+**Example**
 ```json
 {
     "wh_etl_job_name": "OOZIE_EXECUTION_METADATA_ETL",
