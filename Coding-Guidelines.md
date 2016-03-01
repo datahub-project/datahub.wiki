@@ -32,7 +32,7 @@ Also, each ETL job can be run as a standalone job. The command line format is :
 
 | parameter | meaning |
 | -----|-----|
-| -Djob | The job name is the enum [EtlJobName](https://github.com/linkedin/WhereHows/blob/master/backend-service/app/models/EtlJobName.java#L20) we support right now. |
+| -Djob | The job name is the enum [EtlJobName](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/models/EtlJobName.java#L20) we support right now. |
 | -Dconfig | Config file location is the configs that you want to use to test the program. You can also sepcify each properties by using '-D', but it's more tedious|
 | -cp | Class path is all jar files location after you build the project. Normally after `gradle build`, the folder `backend-service/lib` contain all jar files |
 
