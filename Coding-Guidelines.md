@@ -24,7 +24,7 @@ In the metadata-etl model for local testing, it might have too many steps to set
 
 For the EtlJob interface, we provide a [overload constructor](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/EtlJob.java#L50) that loads the configurations from this file and starts the job. As this is only used for local testing, so we marked it as deprecated. 
 
-If you are running the test through IDE, make sure the `local_test.properties` file location is correct (default at `~/.wherehows`)
+If you are running the test through IDE, make sure the `local_test.properties` file location is correct (default at `~/.wherehows/local_test.properties`)
 
 Also, each ETL job can be run as a standalone job. The command line format is :
 
