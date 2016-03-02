@@ -5,6 +5,7 @@
 
 ### User Guide
 * [Getting Started](Getting-Started)
+* [Frontend User Guide](Frontend-User-Guide)
 * [Set Up New Metadata ETL Jobs](Set-Up-New-Metadata-ETL-Jobs)
 * [Backend API](Backend-API)
 * [Frontend API](Frontend-API)
