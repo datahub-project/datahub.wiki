@@ -40,6 +40,19 @@ And we run the WhereHows Service to collect metadata from these systems, so you 
   e. After the job finished, check the result from UI.
 
 4. To test whether the backend service have run successfully, you can add some dataset to hdfs (in avro format) and/or run some pig/hive/mapreduce jobs that read/write to some datasets. Run correspond jobs again and check UI.
+ Example of test backend lineage/execution metadata ETL:
+  1.  open azkaban : localhost:8081, login as azkaban, run the sample jobs of 'twitter' and 'retail'
+  2.  make sure the backend service is running : ```cd ~/wherehows; ./runbackend```
+  3.  activate the `AZKABAN_LINEAGE_METADATA_ETL` job and `AZKABAN_EXECUTION_METADATA_ETL` job by API : 
+```
+curl -H "Content-Type: application/json" -X PUT -d '{"wh_etl_job_name":"AZKABAN_LINEAGE_METADATA_ETL", "ref_id":1, "control":"activate"}' http://localhost:19001/etl/control 
+```
+``` 
+curl -H "Content-Type: application/json" -X PUT -d '{"wh_etl_job_name":"AZKABAN_EXECUTION_METADATA_ETL", "ref_id":1, "control":"activate"} 'http://localhost:19001/etl/control 
+```
+The schedule will run the back end job in next check, you can also shut the backend service down and bring it back again so it will immediately run these jobs.
+   You can check the backend log by ```tail -f /var/tmp/wherehows/wherehows.log```. After you see these two jobs have been finished, refresh the wherehows page, you should be able to see the lineage.
+
 
 <a name="check-VM" />
 # Appendix: Check all service running on VM correctly
