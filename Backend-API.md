@@ -1360,12 +1360,15 @@ or
 | app_id | User assigned a unique application ID |  | Y |
 | app_code | Application code |  | Y |
 | description | Description of this application | | Y |
+| tech_matrix_id | matrix id it belong to | | N |
 | parent_app_id | the parent application ID, for example the Hadoop cluster application ID  | 0 | N |
 | app_status | application status | A | N |
 | uri | URI of the application | null | N |
 | short_connection_string | unique short connection string |  | Y |
 
 **Example**
+
+
 ```json
     {
       "app_id": 103,
