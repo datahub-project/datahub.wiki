@@ -123,19 +123,20 @@ Post one dataset record into WhereHows metadata storage
   "schema_type" : "JSON",
   "fields" :  "{\"DUMMY\": {\"type\": \"INT\", \"maxByteLength\": 4}}",
   "source" : "Teradata",
-  "modified" : "2015/03/10 8:57:16",
-  "created" : null,
+  "source_created_time" : null,
   "location_prefix" : "DWH_STG",
-  "ref_dataset_urn" : "teradata:///DWH_TMP/DUMMY2",
+  "ref_dataset_urn" : null,
   "is_partitioned" : "Y",
-  "sample_partition_full_path": "/daily/2015/10/10",
+  "sample_partition_full_path": null,
   "parent_name" : null,
   "storage_type" : null,
   "dataset_type" : null,
   "hive_serdes_class" : null
 }
 ```
-
+```
+curl -H "Content-Type: application/json" -X POST -d '{"name" :"DUMMY4","urn" : "teradata:///DWH_TMP/DUMMY4","schema" : "{\"name\": \"DUMMY\", \"fields\": [{\"accessCount\": null, \"lastAccessTime\": null, \"nullable\": \"Y\", \"format\": null, \"type\": \"INT\", \"maxByteLength\": 4, \"name\": \"DUMMY\", \"doc\": \"\"}]}","properties" : "{\"storage_type\": \"View\", \"accessCount\": 2670, \"lastAccessTime\": null, \"sizeInMbytes\": null, \"referenceTables\": [\"DWH_DIM.DUMMY\"], \"viewSqlText\": \"REPLACE VIEW DWH_STG.DUMMY AS\nLOCKING ROW FOR ACCESS\n SELECT * \n FROM DWH_DIM.DUMMY;\", \"createTime\": \"2015-03-06 10:43:58\", \"lastAlterTime\": \"2015-03-10 20:57:16\"}","schema_type" : "JSON","fields" :"{\"DUMMY\": {\"type\": \"INT\", \"maxByteLength\": 4}}","source" : "Teradata","source_created_time" : null,"location_prefix" : "DWH_STG","ref_dataset_urn" : null,”is_partitioned" : "Y","sample_partition_full_path": null,"parent_name" : null,"storage_type" : null,"dataset_type" : null,"hive_serdes_class" : null}' http://localhost:19001/dataset
+```
 * **Success Response:**
 ```json
 {
