@@ -53,6 +53,22 @@ curl -H "Content-Type: application/json" -X PUT -d '{"wh_etl_job_name":"AZKABAN_
 The schedule will run the back end job in next check, you can also shut the backend service down and bring it back again so it will immediately run these jobs.
    You can check the backend log by ```tail -f /var/tmp/wherehows/wherehows.log```. After you see these two jobs have been finished, refresh the wherehows page, you should be able to see the lineage.
 
+# Update the newest version
+As the project is under active development, there are always new changes and bug fix. We will periodically update the VM images, but you definitely don't want to download it again and again. Here is the simple steps to update WhereHows on your VM.
+** update backend models:
+  1. `git pull` update to latest version
+  2. `cd backend-service; gradle build; gradle dist` build backend models
+  3. `scp target/universal/backend-service-1.0-SNAPSHOT.zip cloudera@$VM_HOST:~/wherehows/` cp the zip file to your VM.
+  4. On your VM: `cd wherehows; rm -rf backend-service-1.0-SNAPSHOT; unzip backend-service-1.0-SNAPSHOT.zip` update to newest version
+  5. `kill -9 $current_wherehows_backend_pid; ./runbackend` restart the backend service.
+
+** update frontend models:
+  1. `git pull` update to latest version
+  2. `cd web; gradle build; gradle dist` build frontend models
+  3. `scp target/universal/wherehows-1.0-SNAPSHOT.zip cloudera@$VM_HOST:~/wherehows/` cp the zip file to your VM.
+  4. On your VM: `cd wherehows; rm -rf wherehows-1.0-SNAPSHOT; unzip wherehows-1.0-SNAPSHOT.zip` update to newest version
+  5. `kill -9 $current_wherehows_frontend_pid; ./runfrontend` restart the backend service.
+
 
 <a name="check-VM" />
 # Appendix: Check all service running on VM correctly
