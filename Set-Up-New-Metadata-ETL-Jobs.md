@@ -30,7 +30,7 @@ We first need to add these info in dictionary tables.
 - Database: [Add a new database](Backend-API#cfg-db-add)
 
 #### 2. Fill in all the configurations needed for the job type.
-- Make sure basic configurations for all wherehows jobs is already there (in wh_etl_job table): 
+- Make sure basic configurations for all wherehows jobs is already there (in wh_property table): 
 `wherehows.app_folder`
 `wherehows.db.driver`
 `wherehows.db.jdbc.url`
