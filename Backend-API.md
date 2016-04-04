@@ -1609,6 +1609,7 @@ or
 | -----|-----| -----|:----:|
 | db_id | User assigned a unique application ID |  | Y |
 | db_code | Database code |  | Y |
+| db_type_id | Database type (deprecated) | 0 | N |
 | description | Description of this database | | Y |
 | cluster_size | Size of the cluster  | 0 | N |
 | short_connection_string | unique short connection string |  | Y |
@@ -1621,6 +1622,7 @@ or
     {
       "db_id": 10001,
       "db_code": "SAMPLETD",
+      "db_type_id": 0,
       "description": "TERADATA VM",
       "cluster_size": 22,
       "associated_data_centers": 1,
