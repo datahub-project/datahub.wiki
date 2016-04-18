@@ -31,14 +31,18 @@ We first need to add these info in dictionary tables.
 
 #### 2. Fill in all the configurations needed for the job type.
 - Make sure basic configurations for all wherehows jobs is already there (in wh_property table): 
-`wherehows.app_folder`
-`wherehows.db.driver`
-`wherehows.db.jdbc.url`
-`wherehows.db.password`
-`wherehows.db.username`
-`wherehows.encrypt.master.key.loc`
-`wherehows.ui.tree.dataset.file`
-`wherehows.ui.tree.flow.file`
+
+| property name| description|
+|---|---|
+|`wherehows.app_folder`| the folder to store temporary files|
+|`wherehows.db.driver`| driver class. e.g. `com.mysql.jdbc.Driver`|
+|`wherehows.db.jdbc.url`| url to connect to database. e.g. `jdbc:mysql://host_name/wherehows`|
+|`wherehows.db.password`| password|
+|`wherehows.db.username`| username|
+|`wherehows.encrypt.master.key.loc`| the key file to do the encryption of password|
+|`wherehows.ui.tree.dataset.file`| dataset tree json file |
+|`wherehows.ui.tree.flow.file`| flow tree json file |
+
 - Add the job configurations through the [ETL job property API](Backend-API#etl-job-property) as stated in each types pages in `Metadata ETL types` section.
 - Some ETL jobs need extra configurations setting. For example, lineage ETL needs adding content related configurations through additional APIs: [Add a filename](Backend-API#filename-add), [Add a dataset partition pattern](Backend-API#dataset-partition-pattern-add), and [Add a log lineage pattern](Backend-API#log-lineage-pattern-add) as stated in [Lineage page](Lineage).
 - Some of the properties need encryption. You need to place a file contained your master under a location and configure it through ```wherehows.encrypt.master.key.loc``` in ```wh_property table```. Default location is ```~/.wherehows/master_key```.  This encryption key file is not checked in to GitHub or included in Play distribution zip file. Please maintain this file manually and keep the file system permission as rw------- or 0600.
