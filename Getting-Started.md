@@ -69,14 +69,10 @@ git clone https://github.com/linkedin/WhereHows.git
 To connect to certain data sources to fetch metadata, you might need to download the corresponding JDBC drivers that are not included in WhereHows source code repository. You then need to copy these JARs into the **extralibs** directory under the **metadata-etl** folder.
 * Teradata JDBC
 <br>Download from https://downloads.teradata.com/download/connectivity/jdbc-driver and put tdgssconfig.jar and terajdbc4.jar into the **extralibs** directory
-* MySQL JDBC
-<br>Download from http://dev.mysql.com/downloads/connector/j/ and put mysql-connector-XXX.jar into the **extralibs** directory
 * Oracle JDBC
 <br>(Not used yet.) Download from http://download.oracle.com/otn/utilities_drivers/jdbc/121010/ojdbc7.jar and put it into the **extralibs** directory
-* Jython Standalone Interpreter
-<br>If you cannot find Jython in your Maven repository, download the standalone JAR from http://www.jython.org/downloads.html for embedding Jython in Java application, and put jython-standalone-XXX.jar into the **extralibs** directory
 
-Reference the following third-party JAR files in the dependencies section inside **build.gradle**
+Reference the above third-party JAR files in the dependencies section inside **build.gradle**
 
 ### Build the source code
 ```bash
