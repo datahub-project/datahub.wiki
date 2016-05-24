@@ -118,7 +118,7 @@ GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'%';
 By default WhereHows uses mySQL FULL TEXT index as search engine, and user can configure Elasticsearch as search engine.
 
 Install Elasticsearch and start the server.
-Please refer to the installation guider of Elasticsearch. https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html
+Please refer to the [Elasticsearch installation guider](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
 Set up your Elasticsearch index.
 * Create 'dataset', 'comment' and 'field' mappings.
