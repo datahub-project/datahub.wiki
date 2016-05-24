@@ -186,6 +186,14 @@ UI and backend services are independent services, so you can start each of them 
 
 UI services is a standard play web application, reference [play documentation](https://www.playframework.com/documentation) for more detail of how to run a play application.
 
+### Configure the search engine
+If user wants to use Elasticsearch as search engine, use should add below properties into application configuration file.
+
+search.engine = "default"
+
+elasticsearch.dataset.url = "$YOUR_DATASET_INDEX_URL"
+elasticsearch.flow.url = "$YOUR_FLOW_INDEX_URL"
+
 ### Start the web application server
 Make sure your `web/conf/application.conf` file have the correct connection info for your mysql database. You can either edit it in your code or run with a specific configuration file location with '-Dconfig.file=$YOUR_CONFIG_FILE' option.
 
