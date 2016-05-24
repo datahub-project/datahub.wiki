@@ -1,4 +1,3 @@
-
 1. [External Systems](#external-systems)
 2. [Preparation](#preparation)
 3. [Set up database](#set-up-your-database)
@@ -114,7 +113,7 @@ GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'%';
 ```
 * Run the [sql files][wherehows DDL] to create the required database tables.
 
-# Set up UId
+# Set up UI
 UI and backend services are independent services, so you can start each of them separately.
 
 UI services is a standard play web application, reference [play documentation](https://www.playframework.com/documentation) for more detail of how to run a play application.
