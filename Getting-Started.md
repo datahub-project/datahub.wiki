@@ -1,7 +1,7 @@
 1. [External Systems](#external-systems)
 2. [Preparation](#preparation)
 3. [Set up database](#set-up-your-database)
-4. [Set up elasticsearch index](#set-up-elasticsearch)
+4. [Set up elasticsearch index](#set-up-elasticsearch-index)
 5. [Set up backend](#set-up-backend)
 6. [Set up UI](#set-up-ui)
 
@@ -114,7 +114,7 @@ GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'%';
 ```
 * Run the [sql files][wherehows DDL] to create the required database tables.
 
-# Set up elasticsearch
+# Set up elasticsearch index
 By default WhereHows uses mySQL FULL TEXT index as search engine, and user can configure Elasticsearch as search engine.
 
 Install Elasticsearch and start the server.
@@ -176,7 +176,9 @@ curl -XPUT '$YOUR_INDEX_URL:9200/wherehows/flow_jobs/_mapping' -d '
 ```
 
 * Build the Elasticsearch index
+
 Elasticsearch index building configured as an ETL job in WhereHows, it will be automatically built when data loaded into mySQL database.
+
 User can manually run [ElasticSearchIndex.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/ElasticSearchIndex.py) to build the index.
 
 # Set up UI
