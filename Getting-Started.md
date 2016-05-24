@@ -175,19 +175,9 @@ curl -XPUT '$YOUR_INDEX_URL:9200/wherehows/flow_jobs/_mapping' -d '
 '
 ```
 
-* Create a new database user "wherehows" with the password set as "wherehows". Grant all privileges for the "wherehows" database to this user.
-```bash
-CREATE USER 'wherehows'@'localhost' IDENTIFIED BY 'wherehows';
-CREATE USER 'wherehows'@'%' IDENTIFIED BY 'wherehows';
-GRANT ALL ON wherehows.* TO 'wherehows'@'wherehows';
-GRANT ALL ON wherehows.* TO 'wherehows'@'%';
-
-CREATE USER 'wherehows_ro'@'localhost' IDENTIFIED BY 'readmetadata';
-CREATE USER 'wherehows_ro'@'%' IDENTIFIED BY 'readmetadata';
-GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'localhost';
-GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'%';
-```
-* Run the [sql files][wherehows DDL] to create the required database tables
+* Build the Elasticsearch index
+Elasticsearch index building configured as an ETL job in WhereHows, it will be automatically built when data loaded into mySQL database.
+User can manually run [ElasticSearchIndex.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/ElasticSearchIndex.py) to build the index.
 
 # Set up UI
 UI and backend services are independent services, so you can start each of them separately.
