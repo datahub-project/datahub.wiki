@@ -1,8 +1,9 @@
 1. [External Systems](#external-systems)
 2. [Preparation](#preparation)
 3. [Set up database](#set-up-your-database)
-4. [Set up backend](#set-up-backend)
-5. [Set up UI](#set-up-ui)
+4. [Set up elasticsearch index](#set-up-elasticsearch)
+5. [Set up backend](#set-up-backend)
+6. [Set up UI](#set-up-ui)
 
 # External Systems
 WhereHows runs in an complete data ecosystem. Before you run the WhereHows application, ensure that the corresponding external systems are running. For information about how to run those systems, refer to the specific system guide.
@@ -112,6 +113,50 @@ GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'localhost';
 GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'%';
 ```
 * Run the [sql files][wherehows DDL] to create the required database tables.
+
+# Set up elasticsearch
+By default WhereHows uses mySQL FULL TEXT index as search engine, and user can configure Elasticsearch as search engine.
+
+Install Elasticsearch and start the server.
+Please refer to the installation guider of Elasticsearch. https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html
+
+Set up your Elasticsearch index. Create the mappings before putting the data into index.
+* Type 'dataset', 'comment' and 'field' mappings.
+
+In a command shell:
+```bash
+curl -XPUT '$YOUR_INDEX_URL:9200/wherehows' -d '
+{
+  "mappings": {
+    "dataset": {},
+    "comment": {
+      "_parent": {
+        "type": "dataset"
+      }
+    },
+    "field": {
+      "_parent": {
+        "type": "dataset"
+      }
+    }
+  }
+}
+'
+```
+
+* Create a new database user "wherehows" with the password set as "wherehows". Grant all privileges for the "wherehows" database to this user.
+```bash
+CREATE USER 'wherehows'@'localhost' IDENTIFIED BY 'wherehows';
+CREATE USER 'wherehows'@'%' IDENTIFIED BY 'wherehows';
+GRANT ALL ON wherehows.* TO 'wherehows'@'wherehows';
+GRANT ALL ON wherehows.* TO 'wherehows'@'%';
+
+CREATE USER 'wherehows_ro'@'localhost' IDENTIFIED BY 'readmetadata';
+CREATE USER 'wherehows_ro'@'%' IDENTIFIED BY 'readmetadata';
+GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'localhost';
+GRANT SELECT ON wherehows.* TO 'wherehows_ro'@'%';
+```
+* Run the [sql files][wherehows DDL] to create the required database tables
 
 # Set up UI
 UI and backend services are independent services, so you can start each of them separately.
