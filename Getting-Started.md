@@ -120,8 +120,8 @@ By default WhereHows uses mySQL FULL TEXT index as search engine, and user can c
 Install Elasticsearch and start the server.
 Please refer to the installation guider of Elasticsearch. https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html
 
-Set up your Elasticsearch index. Create the mappings before putting the data into index.
-* Type 'dataset', 'comment' and 'field' mappings.
+Set up your Elasticsearch index.
+* Create 'dataset', 'comment' and 'field' mappings.
 
 In a command shell:
 ```bash
@@ -137,6 +137,37 @@ curl -XPUT '$YOUR_INDEX_URL:9200/wherehows' -d '
     "field": {
       "_parent": {
         "type": "dataset"
+      }
+    }
+  }
+}
+'
+```
+
+* Create 'flow_job' nested object mappings.
+
+In a command shell:
+```bash
+curl -XPUT '$YOUR_INDEX_URL:9200/wherehows/flow_jobs/_mapping' -d '
+{
+  "flow_jobs": {
+    "properties": {
+      "jobs": {
+        "type": "nested",
+        "properties": {
+          "job_name":    { "type": "string"  },
+          "job_path": { "type": "string"  },
+          "job_type": { "type": "string"  },
+          "pre_jobs": { "type": "string"  },
+          "post_jobs": { "type": "string"  },
+          "is_current": { "type": "string"  },
+          "is_first": { "type": "string"  },
+          "is_last": { "type": "string"  },
+          "job_type_id": { "type": "short"   },
+      "app_id": { "type": "short"   },
+      "flow_id": { "type": "long"   },
+      "job_id": { "type": "long"   }
+        }
       }
     }
   }
