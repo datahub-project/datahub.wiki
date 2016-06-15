@@ -1,10 +1,10 @@
-
 # Table of Contents
 1. <a href="#dataset-get">Dataset GET API</a>
 1. <a href="#dataset-post">Dataset POST API</a>
 1. <a href="#lineage-job-get">Downstream/Upstream Jobs GET API</a>
 1. <a href="#lineage-dataset-get">Downstream/Upstream Datasets GET API</a>
 1. <a href="#lineage-post">Job Lineage POST API</a>
+1. <a href="#dataset-dependency">Dataset Dependency GET API</a>
 1. <a href="#flow-owner">Flow Owner GET API</a>
 1. <a href="#flow-schedule">Flow Schedule GET API</a>
 1. <a href="#filename-get">Filename Pattern GET API</a>
@@ -405,6 +405,98 @@ Post one job lineage records into WhereHows metadata storage
 * **Sample Call:**
 ```
 POST /lineage
+```
+
+<a name="dataset-dependency">
+
+## Dataset Dependency GET API
+API to Resolve Hive View (Dalids) and Teradata View Dependency
+
+* **URL**
+
+  /dependency/dataset?query=$json
+
+* **Method:**
+
+  `GET`
+
+* **Data Params**
+
+  **Required:**
+```json
+{
+  "dataset_uri":$DATASET_URI, 
+  "cluster_name": $CLUSTER_NAME
+}
+  We support 2 types of input parameter:
+  1.     Input: 2 parameters
+        (1) cluster name (optional): such as ltx1-holdem, lva1-war, lva1-tarock
+                                     ltx1-holdem is the default value
+        (2) dataset uri in 1 of 3 formats:
+            db_name.table_name
+            hive:///db_name/table_name
+            dalids:///db_name.table_name
+  2.     Input: 1 parameter
+        (1) dataset uri in 
+            cluster_name:db_name.table_name
+            hive://cluster_name/db_name/table_name
+            dalids://cluster_name/db_name.table_name
+```
+
+* **Success Response:**
+```json
+{
+  "return_code":200,
+  "deployment_tier":"grid",
+  "data_center":"eat1",
+  "cluster":"eat1-nertz",
+  "dataset_type":"Dalids",
+  "database_name":"feedimpressionevent_mp",
+  "table_name":"feedimpressionevent",
+  "urn":"dalids:///feedimpressionevent_mp/feedimpressionevent",
+  "dataset_id":192429,
+  "input_uri":"dalids://eat1-nertz/feedimpressionevent_mp/feedimpressionevent",
+  "dependencies": [
+  {
+    "dataset_id":164903,
+    "database_name":"tracking",
+    "type":"Table",
+    "table_name":"feedimpressionevent",
+    "level_from_root":2,
+    "next_level_dependency_count":0,
+    "topology_sort_id":"100100",
+    "ref_obj_type":"hive",
+    "ref_obj_location":"/tracking/feedimpressionevent",
+    "high_watermark":null
+  },
+  {
+    "dataset_id":192434,
+    "database_name":"feedimpressionevent_mp_versioned",
+    "type":"View",
+    "table_name":"feedimpressionevent_0_1_8",
+    "level_from_root":1,
+    "next_level_dependency_count":1,
+    "topology_sort_id":"100",
+    "ref_obj_type":"dalids",
+    "ref_obj_location":"/feedimpressionevent_mp_versioned/feedimpressionevent_0_1_8",
+    "high_watermark":null
+  }
+  ],
+  "leaf_level_dependency_count":1}
+```
+
+
+* **Error Response:**
+```json
+{
+  "return_code": 404,
+  "error_message": "Wrong input format! Missing dataset uri"
+}
+```
+
+* **Sample Call:**
+```
+GET /dependency/dataset?query={"dataset_uri":"feedimpressionevent_mp.feedimpressionevent", "cluster_name": "eat1-nertz"}
 ```
 
 <a name="flow-owner">
