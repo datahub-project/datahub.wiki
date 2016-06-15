@@ -420,27 +420,38 @@ API to Resolve Hive View (Dalids) and Teradata View Dependency
 
   `GET`
 
-* **Data Params**
-
-  **Required:**
+* **Data Params**  
+  We support multiple types of input parameter, if cluster name is skipped, default value is ltx1-holdem 
+  
+**Required:**
 ```json
 {
-  "dataset_uri":$DATASET_URI, 
-  "cluster_name": $CLUSTER_NAME
+  "dataset_uri":"db_name/table_name", 
+  "cluster_name": "CLUSTER_NAME"
 }
-  We support 2 types of input parameter:
-  1.     Input: 2 parameters
-        (1) cluster name (optional): such as ltx1-holdem, lva1-war, lva1-tarock
-                                     ltx1-holdem is the default value
-        (2) dataset uri in 1 of 3 formats:
-            db_name.table_name
-            hive:///db_name/table_name
-            dalids:///db_name.table_name
-  2.     Input: 1 parameter
-        (1) dataset uri in 
-            cluster_name:db_name.table_name
-            hive://cluster_name/db_name/table_name
-            dalids://cluster_name/db_name.table_name
+or
+{
+  "dataset_uri":"hive:///db_name/table_name", 
+  "cluster_name": "CLUSTER_NAME"
+}
+or
+{
+  "dataset_uri":"dalids:///db_name/table_name", 
+  "cluster_name": "CLUSTER_NAME"
+}
+or
+{
+  "dataset_uri":"cluster_name:db_name.table_name"
+}
+or
+{
+  "dataset_uri":"hive://cluster_name/db_name/table_name"
+}
+or
+{
+  "dataset_uri":"dalids://cluster_name/db_name.table_name"
+}
+   
 ```
 
 * **Success Response:**
