@@ -25,4 +25,4 @@
 * [HDFS Dataset Ownership](Hdfs-Dataset-Ownership-Metadata-ETL)
 * [LDAP Directory](Ldap-Directory-Metadata-ETL)
 * [Git Commit History](Git-Commit-Metadata-ETL)
-* [Multiproduct repo and owners](Multiproduct-Metadata-ETL)
+* [Multiproduct repos and owners](Multiproduct-Metadata-ETL)
