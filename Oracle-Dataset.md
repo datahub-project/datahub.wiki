@@ -17,20 +17,18 @@ List of properties in the wh_etl_job_property table that are required for the Or
 | oracle.exclude_db | list of excluded databases in oracle |
 
 ## Extract
-Major related file: [HiveExtract.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/HiveExtract.py)
+Major related file: [OracleExtract.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/OracleExtract.py)
 
-Connect to Hive Metastore to get the Hive table/view information and store it in a local JSON file.
+Connect to Oracle database to get all the table/column/comments information excluding the databases in the exclude list. Extra table information including indices, constraints and partitions are also fetched. The results are formatted and stored in two CSV files, one for table records and the other for field records.
 
-Major source tables: COLUMNS_V2, SERDE_PARAMS
+Major source tables: ALL_TABLES, ALL_TAB_COLUMNS, ALL_COL_COMMENTS, ALL_INDEXES, ALL_IND_COLUMNS, ALL_CONSTRAINTS, ALL_PART_KEY_COLUMNS
 
 ## Transform
-Major related file: [HiveTransform.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/HiveTransform.py)
-
-Transform the JSON output into CSV format for easy loading.
+Not needed.
 
 ## Load
-Major related file: [HiveLoad.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/HiveLoad.py)
+Major related file: [OracleLoad.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/OracleLoad.py)
 
-Load into MySQL database.
+Load into MySQL database, similar to HiveLoad or HdfsLoad.
 
 Related tables: dict_dataset
