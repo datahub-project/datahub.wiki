@@ -1,8 +1,15 @@
-Source Control Management (SCM) systems such as git and svn contain useful information about projects, repos and owners. And these information can be used to determine and track the lineage and ownership of datasets and jobs. Here is the Multiproduct Metadata ETL job, we fetch the information about the products and repos and crawl for the owner information in git acl files. 
+Multiproducts are applications and libraries that are developed and released as a unit. The source codes of multiproducts are hosted using SCM system. Source Control Management (SCM) systems such as git and svn contain useful information about projects, repos and owners. And these information can be used to determine and track the lineage and ownership of datasets and jobs. Here is the Multiproduct Metadata ETL job, we fetch the information about the products and repos and crawl for the owner information in git acl files. 
 
 ## Configuration
-
-configuration key
+List of properties required for the ETL process:
+| configuration key | description|
+|---|---|
+| multiproduct.service.url | multiproduct metastore url|
+| git.url.prefix | gitorious/git repo url prefix |
+| svn.url.prefix | svn/viewvc repo url prefix |
+| git.project.metadata | local file location to store the git project info csv file |
+| product.repo.metadata | local file location to store the product and repo info csv file |
+| product.repo.owner | local file location to store the repo owner info csv file |
 
 ## Extract
 Major related files: [MultiproductExtract.java](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/git/MultiproductExtract.java)
