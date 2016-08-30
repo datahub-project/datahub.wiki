@@ -2,6 +2,7 @@ Multiproducts are applications and libraries that are developed and released as 
 
 ## Configuration
 List of properties required for the ETL process:
+
 | configuration key | description|
 |---|---|
 | multiproduct.service.url | multiproduct metastore url|
