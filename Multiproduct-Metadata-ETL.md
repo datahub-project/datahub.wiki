@@ -1,4 +1,4 @@
-Multiproducts are applications and libraries that are developed and released as a unit. The source codes of multiproducts are hosted using SCM system. Source Control Management (SCM) systems such as git and svn contain useful information about projects, repos and owners. And these information can be used to determine and track the lineage and ownership of datasets and jobs. Here is the Multiproduct Metadata ETL job, we fetch the information about the products and repos and crawl for the owner information in git acl files. 
+Multiproducts are applications and libraries that are developed and released as a unit. The source codes of multiproducts are hosted using SCM systems. Source Control Management (SCM) systems such as git and svn contain useful information about projects, repos and owners. And these information can be used to determine and track the lineage and ownership of datasets and jobs. Here in the Multiproduct Metadata ETL job, we fetch the information about the products and repos and crawl for the owner information in ACL files. 
 
 ## Configuration
 List of properties required for the ETL process:
@@ -17,7 +17,7 @@ Major related files: [MultiproductExtract.java](https://github.com/linkedin/Wher
 
 The extract process first finds all multiproducts from a centralized management system URL. The result Json are expended into a list of products. For the products that are hosted on gitorious, we can call the repo location on gitorious to get more info about the repo and the project that contains this repo. All the product information, with or without the additional repo info, is merged into product_repo CSV file. 
 
-The next step is to extract the owner information from ACL files inside each product repo. For each repo, whether on gitorious or svn, we do a two step search for all the acl info. First, we fetch the /acl folder under the repo and parse for all acl file names. The for each acl file, we fetch the raw file and parse for owner names and the covered path in the repo. During the first step, the SCM will redirect the request to the latest version of the source code, so we record this version commit hash and use it in the step two queries to save redirection time.
+The next thing is to extract the owner information from ACL files inside each product repo. For each repo, whether on gitorious or svn, we do a two step search for all the acl information. First, we fetch the '/acl' folder under the repo home and parse for all acl file names. Then for each acl file name, we fetch the raw file and parse for owner names and the covered path in the repo. During the first step, the SCM will redirect the request to the latest version of the source code, so we record this version commit hash and use it in all the step two queries to save redirection time.
 
 ## Transform
 No transform needed.
