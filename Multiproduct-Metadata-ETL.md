@@ -3,7 +3,9 @@ Source Control Management (SCM) systems such as git and svn contain useful infor
 ## Extract
 Major related files: [MultiproductExtract.java](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/git/MultiproductExtract.java)
 
-The extract process first finds all repositories under a Gitorious project and then clones the project to a local directory. Later, it extracts the commit information, including the repo urn, commit ID, file path, filename, commit time, committer name, committer email, author name, author email, and commit message from the local repository. JGit is used for Git-related operations.
+The extract process first finds all multiproducts from a centralized management system URL. The result Json are expended into a list of products. For the products that are hosted on gitorious, we can call the repo location on gitorious to get more info about the repo and the project that contains this repo. All the product information, with or without the additional repo info, is merged into product_repo CSV file. 
+
+The next step is to extract the owner information from ACL files inside each product repo. For each repo, whether on gitorious or svn, we do a two step search for all the acl info. First, we fetch the /acl folder under the repo and parse for all acl file names. The for each acl file, we fetch the raw file and parse for owner names and the covered path in the repo. During the first step, the SCM will redirect the request to the latest version of the source code, so we record this version commit hash and use it in the step two queries to save redirection time.
 
 ## Transform
 No transform needed.
@@ -11,5 +13,6 @@ No transform needed.
 ## Load
 Major related files: [MultiproductLoad.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/MultiproductLoad.py)
 
-Load from CSV files into staging table and merge the repo owners with dataset owners.
+Load from CSV files into staging tables: stg_git_project, stg_product_repo and stg_repo_owner, then merge the repo owners with dataset owners.
 
+In the merging process, we find the mapping of a repo to the generated dataset by looking for the mapping relations from the cfg_object_name_map table. Then the repo owner will be inserted or updated to the dataset_owner table.
