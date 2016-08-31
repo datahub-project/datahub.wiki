@@ -23,6 +23,7 @@
 * [Oozie Execution](Oozie-Execution)
 * [Hive Dataset](Hive-Dataset)
 * [HDFS Dataset Ownership](Hdfs-Dataset-Ownership-Metadata-ETL)
+* [Oracle Dataset](Oracle-Dataset)
 * [LDAP Directory](Ldap-Directory-Metadata-ETL)
 * [Git Commit History](Git-Commit-Metadata-ETL)
 * [Multiproduct repos and owners](Multiproduct-Metadata-ETL)
