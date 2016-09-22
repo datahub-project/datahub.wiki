@@ -1,34 +1,29 @@
-Collect dataset metadata from Oracle DB.
+WhereHows is listening to several Kafka topics for Gobblin jobs emitted messages. Those message contains instant information about the ETL jobs and the impacted datasets. For example, when a dataset is updated or when a snapshot is published. 
 
-## Configuration
-List of properties in the wh_etl_job_property table that are required for the Oracle dataset ETL process:
+# GobblinTrackingCompaction events
 
-| configuration key | description|
-|---|---|
-| oracle.db.driver | oracle database jdbc driver |
-| oracle.db.name | oracle database name |
-| oracle.db.username | oracle database user name |
-| oracle.db.password | oracle database password |
-| oracle.db.jdbc.url | oracle database jdbc url |
-| oracle.metadata | local file location to store the oracle datasets metadata csv file |
-| oracle.field_metadata | local file location to store the oracle dataset fields csv file |
-| oracle.sample_data | local file location to store the oracle dataset sample data csv file |
-| oracle.load_sample | true/false whether to get sample data |
-| oracle.exclude_db | list of excluded databases in oracle |
+We are tracking the GobblinTrackingCompaction events with name='CompactionCompleted' in auditHeader. The message information is contained in the "metadata" field which is a Map<String, String>. 
 
-## Extract
-Major related file: [OracleExtract.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/OracleExtract.py)
+An example metadata field has following format:
+`{"azkabanJobId":"tracking-hourly-compaction","partition":"2016/07/13/00","metricContextID":"dafadfadsfasdfas","recordCount":"157088","dedupeStatus":"DEDUPED","clusterIdentifier":"xxxxxx","azkabanProjectName":"Gobblin-Kafka","datasetUrn":"/data/tracking/abc","azkabanExecId":"1512","metricContextName":"GobblinKafkaTrackingHourlyCompaction"}`
 
-Connect to Oracle database to get all the table/column/comments information excluding the databases in the exclude list. Extra table information including indices, constraints and partitions are also fetched. The results are formatted and stored in two CSV files, one for table records and the other for field records.
+This events are processed through [GobblinTrackingCompactionProcessor.java](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/kafka/GobblinTrackingCompactionProcessor.java) and the result is a 'GobblinTrackingCompactionRecord' and stored in the 'stg_kafka_gobblin_compaction' table.
 
-Major source tables: ALL_TABLES, ALL_TAB_COLUMNS, ALL_COL_COMMENTS, ALL_INDEXES, ALL_IND_COLUMNS, ALL_CONSTRAINTS, ALL_PART_KEY_COLUMNS
+# GobblinTrackingCompaction_lumos events
 
-## Transform
-Not needed.
+We are tracking the GobblinTrackingCompaction events with name='CompactionCompleted' in auditHeader. The message information is contained in the "metadata" field which is a Map<String, String>. 
 
-## Load
-Major related file: [OracleLoad.py](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/resources/jython/OracleLoad.py)
+An example metadata field has following format:
+`{"azkabanJobId":"tracking-hourly-compaction","partition":"2016/07/13/00","metricContextID":"dafadfadsfasdfas","recordCount":"157088","dedupeStatus":"DEDUPED","clusterIdentifier":"xxxxxx","azkabanProjectName":"Gobblin-Kafka","datasetUrn":"/data/tracking/abc","azkabanExecId":"1512","metricContextName":"GobblinKafkaTrackingHourlyCompaction"}`
 
-Load into MySQL database, similar to HiveLoad or HdfsLoad.
+This events are processed through [GobblinTrackingCompactionProcessor.java](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/kafka/GobblinTrackingCompactionProcessor.java) and the result is a 'GobblinTrackingCompactionRecord' and stored in the 'stg_kafka_gobblin_compaction' table.
 
-Related tables: dict_dataset
+# GobblinTrackingCompaction_distcp_ng events
+
+We are tracking the GobblinTrackingCompaction events with name='CompactionCompleted' in auditHeader. The message information is contained in the "metadata" field which is a Map<String, String>. 
+
+An example metadata field has following format:
+`{"azkabanJobId":"tracking-hourly-compaction","partition":"2016/07/13/00","metricContextID":"dafadfadsfasdfas","recordCount":"157088","dedupeStatus":"DEDUPED","clusterIdentifier":"xxxxxx","azkabanProjectName":"Gobblin-Kafka","datasetUrn":"/data/tracking/abc","azkabanExecId":"1512","metricContextName":"GobblinKafkaTrackingHourlyCompaction"}`
+
+This events are processed through [GobblinTrackingCompactionProcessor.java](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/kafka/GobblinTrackingCompactionProcessor.java) and the result is a 'GobblinTrackingCompactionRecord' and stored in the 'stg_kafka_gobblin_compaction' table.
+
