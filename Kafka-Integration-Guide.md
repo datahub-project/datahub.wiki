@@ -1,5 +1,7 @@
 1. <a href="#introduction">Introduction</a>
 2. <a href="#kafka">Kafka Client</a>
+3. <a href="#listen">Listen to Kafka Messages</a>
+3. <a href="#config">Add Kafka Topics to Consume</a>
 
 <a name="introduction">
 # Introduction
@@ -16,16 +18,18 @@ A developer can also use this guide to integrate Kafka and write customized proc
 Before starting using Kafka, the introduction and documentation of Apache Kafka can be found here: http://kafka.apache.org/documentation.html#introduction
 
 We imported Confluent Kafka Client into WhereHows but also extended the supported SchemaId type. 
-(See [SchemaId.java](https://github.com/linkedin/WhereHows/blob/master/wherehows-common/src/main/java/wherehows/common/kafka/SchemaId.java).) 
+(See [SchemaId.java](https://github.com/linkedin/WhereHows/blob/master/wherehows-common/src/main/java/wherehows/common/kafka/SchemaId.java)) 
 Based on the Kafka system setting, developer can choose the matching SchemaId type in 
 [AbstractKafkaAvroSerDe.java](https://github.com/linkedin/WhereHows/blob/master/wherehows-common/src/main/java/wherehows/common/kafka/serializers/AbstractKafkaAvroSerDe.java)
 
+<a name="listen">
 # Listen to Kafka Messages
  
 Major Related Code: [KafkaConsumerMaster](https://github.com/linkedin/WhereHows/blob/master/backend-service/app/actors/KafkaConsumerMaster.java) [KafkaConsumerWorker](https://github.com/linkedin/WhereHows/blob/master/backend-service/app/actors/KafkaConsumerMaster.java)
 
 At startup, the KafkaConsumerMaster will initiate and check the field "kafka.consumer.etl.jobid=[]" in backend application.conf and then get the configuration of from database much like an ETL job. Then for each topic it will contact zookeeper to get the connection and start a KafkaConsumerWorker Akka actor to listen to the connection. Whenever a message is received by the worker, a topic-specific processor is invoked to process the message and writes the result to database or feed to other APIs.
 
+<a name="config">
 # Add Kafka Topics to Consume
 
 We are making progress in integrating more Kafka topics and processors into WhereHows. But each different use case may have different message format and require different processor. Developer can easily set up Kafka configurations and add new Kafka topics to consume. 
