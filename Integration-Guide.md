@@ -1,4 +1,3 @@
-
 1. <a href="#introduction">Introduction</a>
 2. <a href="#push">Push data through API</a>
 3. <a href="#newETLtypes">New ETL job types</a>

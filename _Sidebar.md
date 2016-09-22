@@ -12,6 +12,7 @@
 
 ### Developer Guide
 * [Integration Guide](Integration-Guide)
+* [Kafka Integration Guide](Kafka-Integration-Guide)
 * [Coding Guidelines](Coding-Guidelines)
 * [Contributing](Contributing)
 
