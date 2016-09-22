@@ -28,3 +28,4 @@
 * [LDAP Directory](Ldap-Directory-Metadata-ETL)
 * [Git Commit History](Git-Commit-Metadata-ETL)
 * [Multiproduct Repos and Owners](Multiproduct-Metadata-ETL)
+* [Gobblin Kafka Integration](Gobblin-Kafka-Integration)
