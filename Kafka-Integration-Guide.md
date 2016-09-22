@@ -16,7 +16,7 @@ A developer can also use this guide to integrate Kafka and write customized proc
 Before starting using Kafka, the introduction and documentation of Apache Kafka can be found here: http://kafka.apache.org/documentation.html#introduction
 
 We imported Confluent Kafka Client into WhereHows but also extended the supported SchemaId type. 
-[SchemaId.java](https://github.com/linkedin/WhereHows/blob/master/wherehows-common/src/main/java/wherehows/common/kafka/SchemaId.java) 
+(See [SchemaId.java](https://github.com/linkedin/WhereHows/blob/master/wherehows-common/src/main/java/wherehows/common/kafka/SchemaId.java).) 
 Based on the Kafka system setting, developer can choose the matching SchemaId type in 
 [AbstractKafkaAvroSerDe.java](https://github.com/linkedin/WhereHows/blob/master/wherehows-common/src/main/java/wherehows/common/kafka/serializers/AbstractKafkaAvroSerDe.java)
 
@@ -26,17 +26,17 @@ Major Related Code: [KafkaConsumerMaster](https://github.com/linkedin/WhereHows/
 
 At startup, the KafkaConsumerMaster will initiate and check the field "kafka.consumer.etl.jobid=[]" in backend application.conf and then get the configuration of from database much like an ETL job. Then for each topic it will contact zookeeper to get the connection and start a KafkaConsumerWorker Akka actor to listen to the connection. Whenever a message is received by the worker, a topic-specific processor is invoked to process the message and writes the result to database or feed to other APIs.
 
-# Add New Kafka Topics to Consume
+# Add Kafka Topics to Consume
 
 We are making progress in integrating more Kafka topics and processors into WhereHows. But each different use case may have different message format and require different processor. Developer can easily set up Kafka configurations and add new Kafka topics to consume. 
 
-1. Prepare processor and database table
+*  Prepare processor and database table
 
-  Each topic needs a processor to handle the received messages, and the final results and information and often write to database immediately. The abstract [KafkaConsumerProcessor.java](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/kafka/KafkaConsumerProcessor.java) can be a guideline to write specific processor.
+Each topic needs a processor to handle the received messages, and the final results and information and often write to database immediately. The abstract [KafkaConsumerProcessor.java](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/kafka/KafkaConsumerProcessor.java) can be a guideline to write specific processor.
 
-2. Config Kafka client
+* Config Kafka client
 
-  Kafka client needs several configurations to function properly. The following is a set of properties for a Kafka consumer group.
+Kafka client needs several configurations to function properly. The following is a set of properties for a Kafka consumer group.
 
 | configuration key | description|
 |---|---|
