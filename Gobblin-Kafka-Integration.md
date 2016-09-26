@@ -50,7 +50,7 @@ An example metadata field has following format:
 This events are processed through [GobblinTrackingCompactionProcessor.java](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/kafka/GobblinTrackingCompactionProcessor.java) and the result is a 'GobblinTrackingCompactionRecord' and stored in the 'stg_kafka_gobblin_compaction' table.
 
 
-# GobblinTrackingEvent_lumos events
+# GobblinTrackingEvent_lumos
 
 In GobblinTrackingEvent_lumos events we are looking for name='DeltaPublished' or name='SnapshotPublished'.
 
@@ -60,7 +60,7 @@ An example metadata field has following format:
 This events are processed through [GobblinTrackingLumosProcessor.java](https://github.com/linkedin/WhereHows/blob/master/metadata-etl/src/main/java/metadata/etl/kafka/GobblinTrackingLumosProcessor.java) and the result is a 'GobblinTrackingLumosRecord' and stored in the 'stg_kafka_gobblin_lumos' table.
 
 
-# GobblinTrackingEvent_distcp_ng events
+# GobblinTrackingEvent_distcp_ng
 
 WhereHows is tracking the GobblinTrackingEvent_distcp_ng events with name='DatasetPublished'.
 
