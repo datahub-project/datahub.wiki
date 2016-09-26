@@ -36,7 +36,8 @@ WhereHows is currently listening to three GobblinTrackingEvent related topics. E
       "default": {}
     }
   ]
-}```
+}
+```
 
 The name and namespace of the event defines the scope of the event and the content of the event is in the field 'metadata' which is a Map<String, String>. Different Gobblin events may have different Keys in the 'metadata' Map.
 
