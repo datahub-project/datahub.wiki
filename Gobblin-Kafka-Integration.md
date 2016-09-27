@@ -41,6 +41,7 @@ WhereHows is currently listening to three GobblinTrackingEvent related topics. E
 
 The name and namespace of the event defines the scope of the event and the content of the event is in the field 'metadata' which is a Map<String, String>. Different Gobblin events may have different Keys in the 'metadata' Map.
 
+The processed information and records are stored in corresponding staging tables first. The table DDL is in [kafka_tracking.sql](https://github.com/linkedin/WhereHows/blob/master/data-model/DDL/ETL_DDL/kafka_tracking.sql)
 
 # GobblinTrackingEvent
 
