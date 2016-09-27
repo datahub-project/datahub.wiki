@@ -56,3 +56,8 @@ Kafka client needs several configurations to function properly. The following is
 
 Note that each Kafka consumer group can have several topics, so the last three properties "kafka.topics", "kafka.processors", "kafka.db.tables" are comma separated strings, and they must have equal number of elements. The first topic will use the first processor and the first db table, and so on. 
 
+* Write results to staging table
+
+The processed kafka messages generate java records after retrieving the information from the messages. The format and contend of the corresponding records can be found in [wherehows-common schemas](https://github.com/linkedin/WhereHows/tree/master/wherehows-common/src/main/java/wherehows/common/schemas). The records are then stored in corresponding staging tables for later analysis or merge with final tables. The staging table DDL is in [kafka_tracking.sql](https://github.com/linkedin/WhereHows/blob/master/data-model/DDL/ETL_DDL/kafka_tracking.sql). 
+
+
