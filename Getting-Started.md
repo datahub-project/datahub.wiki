@@ -15,13 +15,13 @@ WhereHows runs in an complete data ecosystem. Before you run the WhereHows appli
 # Preparation
 ### Dependencies
 * [Gradle][gradle] >= 2.4
-* [Play][play] = 2.2.4
+* [Play][play] = 2.4.8
 * [Java](https://www.java.com/en/download/) = 1.8
 * [MySQL](https://www.mysql.com/) >= 5.6
 
-### Pull Gradle and Play
+### Pull Gradle and Play (Activator)
 ```bash
-wget http://downloads.typesafe.com/play/2.2.4/play-2.2.4.zip
+wget https://downloads.typesafe.com/typesafe-activator/1.3.11/typesafe-activator-1.3.11-minimal.zip
 wget http://services.gradle.org/distributions/gradle-2.4-bin.zip
 ```
 
@@ -29,10 +29,10 @@ wget http://services.gradle.org/distributions/gradle-2.4-bin.zip
 ```bash
 # Unzip, Remove zipped folder, move gradle/play folder to $HOME
 unzip gradle-2.4-bin.zip && rm gradle-2.4-bin.zip && mv gradle-2.4 $HOME/
-unzip play-2.2.4.zip && rm play-2.2.4.zip && mv play-2.2.4 $HOME/
+unzip typesafe-activator-1.3.11-minimal.zip && rm typesafe-activator-1.3.11-minimal.zip && mv activator-1.3.11-minimal $HOME/
 
-# Add PLAY_HOME, GRADLE_HOME. Update Path to include new gradle, alias to counteract issues
-echo 'export PLAY_HOME="$HOME/play-2.2.4"' >> ~/.bashrc
+# Add ACTIVATOR_HOME, GRADLE_HOME. Update Path to include new gradle, alias to counteract issues
+echo 'export ACTIVATOR_HOME="$HOME/activator-1.3.11-minimal"' >> ~/.bashrc
 echo 'export GRADLE_HOME="$HOME/gradle-2.4"' >> ~/.bashrc
 echo 'export PATH=$PATH:$GRADLE_HOME/bin' >> ~/.bashrc
 echo 'alias gradle=$GRADLE_HOME/bin/gradle' >> ~/.bashrc
@@ -41,17 +41,10 @@ source ~/.bashrc
 
 ### Update Play build option
 
-In the next build step, you might see 'StackOverflowError'. That's because the JVM stack size is too small for the Play application compiling. You need to update the file `$PLAY_HOME/framework/build` to increase the JVM stack size to 2M or more.
-
-Change the line
-
+In the next build step, you might see 'StackOverflowError'. That's because the JVM stack size is too small for the Play application compiling using SBT. You need to update the SBT max heap size to compile.
 ```bash
-"$JAVA" ${DEBUG_PARAM} -Xms512M -Xmx1536M -Xss1M -XX:ReservedCodeCacheSize=192m -XX:+CMSClassUnloadingEnabled -XX:MaxPermSize=512M ${JAVA_OPTS} -Dfile.encoding=UTF-8 -Dplay.version="${PLAY_VERSION}" -Dplay.home=`dirname $0` -Dsbt.boot.properties=`dirname $0`/sbt/sbt.boot.properties -Dsbt.scala.version=${SBT_SCALA_VERSION} ${PLAY_OPTS} -jar `dirname $0`/sbt/sbt-launch.jar "$@"
-```
-to
-
-```bash
-"$JAVA" ${DEBUG_PARAM} -Xms512M -Xmx1536M -Xss2M -XX:ReservedCodeCacheSize=192m -XX:+CMSClassUnloadingEnabled -XX:MaxPermSize=512M ${JAVA_OPTS} -Dfile.encoding=UTF-8 -Dplay.version="${PLAY_VERSION}" -Dplay.home=`dirname $0` -Dsbt.boot.properties=`dirname $0`/sbt/sbt.boot.properties -Dsbt.scala.version=${SBT_SCALA_VERSION} ${PLAY_OPTS} -jar `dirname $0`/sbt/sbt-launch.jar "$@"
+echo 'export SBT_OPTS="-Xms1G -Xmx1G -Xss2M"' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 You may also see the following warning in the compile log, but it can be ignored.
@@ -76,7 +69,7 @@ Reference the above third-party JAR files in the dependencies section inside **b
 
 ### Build the source code
 ```bash
-gradle build
+./gradlew build
 ```
 >\* Some tests are disabled as they need extra configurations, such as connection information. Refer to [Coding Guidelines](#Coding-Guidelines) for details about how to set up a local unit test.
 
@@ -200,15 +193,15 @@ Make sure your `web/conf/application.conf` file have the correct connection info
 
 ```bash
 cd web
-$PLAY_HOME/play run
+$ACTIVATOR_HOME/bin/activator run
 ```
 WhereHows UI now is available at default: http://localhost:9000
-You may need to specify the port if you have address conflict. For example ```play run -Dhttp.port=9008``` will use port 9008 to serve UI. Detail reference [play tutorial](https://www.playframework.com/documentation/2.0/ProductionConfiguration)
+You may need to specify the port if you have address conflict. For example ```activator run -Dhttp.port=9008``` will use port 9008 to serve UI. Detail reference [play tutorial](https://www.playframework.com/documentation/2.4.x/ProductionConfiguration)
 
 ### Deploying the web application server
 ```bash
 cd web
-gradle dist
+./gradlew dist
 ```
 The zip file is generated in target/universal.
 Copy the zip file to your target machine. Then run the script in `bin/wherehows`.
@@ -219,19 +212,18 @@ Copy the zip file to your target machine. Then run the script in `bin/wherehows`
 Backend service is also a play application.
 
 Change the configuration file, fill in your connection info:
-`backend-service/conf/database.conf`
+`backend-service/conf/application.conf`
 
 ### Start the backend server
 ```bash
 cd backend-service
-$PLAY_HOME/play run
+$ACTIVATOR_HOME/bin/activator run
 ```
 Same as UI, you may need to customize the port by specify port parameter.
 
 ### Deploy
 ```bash
-gradle build;
-gradle dist;
+./gradlew build dist;
 ```
 The zip file is generated in `target/universal`.
 Copy the zip file to your target machine. Then run the script in `bin/backend-service`.
@@ -243,5 +235,5 @@ All backend jobs need to set up the connection/security configurations. Refer to
 [Set-Up-A-New-Job]: Set-Up-A-New-Job
 [contributing_guide]: Contributing
 [gradle]: https://gradle.org/gradle-download/
-[play]: https://playframework.com/download#older-versions
+[play]: https://www.playframework.com/download
 [wherehows DDL]: https://github.com/linkedin/WhereHows/tree/master/data-model/DDL
