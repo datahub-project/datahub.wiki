@@ -14,28 +14,22 @@ WhereHows runs in an complete data ecosystem. Before you run the WhereHows appli
 
 # Preparation
 ### Dependencies
-* [Gradle][gradle] >= 2.4
 * [Play][play] = 2.4.8
 * [Java](https://www.java.com/en/download/) = 1.8
 * [MySQL](https://www.mysql.com/) >= 5.6
 
-### Pull Gradle and Play (Activator)
+### Download Play (Activator)
 ```bash
 wget https://downloads.typesafe.com/typesafe-activator/1.3.11/typesafe-activator-1.3.11-minimal.zip
-wget http://services.gradle.org/distributions/gradle-2.4-bin.zip
 ```
 
-### Unzip and set GRADLE_HOME and PLAY_HOME
+### Unzip and set ACTIVATOR_HOME
 ```bash
-# Unzip, Remove zipped folder, move gradle/play folder to $HOME
-unzip gradle-2.4-bin.zip && rm gradle-2.4-bin.zip && mv gradle-2.4 $HOME/
+# Unzip, Remove zipped folder, move activator (play) folder to $HOME
 unzip typesafe-activator-1.3.11-minimal.zip && rm typesafe-activator-1.3.11-minimal.zip && mv activator-1.3.11-minimal $HOME/
 
-# Add ACTIVATOR_HOME, GRADLE_HOME. Update Path to include new gradle, alias to counteract issues
+# Add ACTIVATOR_HOME to Path
 echo 'export ACTIVATOR_HOME="$HOME/activator-1.3.11-minimal"' >> ~/.bashrc
-echo 'export GRADLE_HOME="$HOME/gradle-2.4"' >> ~/.bashrc
-echo 'export PATH=$PATH:$GRADLE_HOME/bin' >> ~/.bashrc
-echo 'alias gradle=$GRADLE_HOME/bin/gradle' >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -75,11 +69,11 @@ Reference the above third-party JAR files in the dependencies section inside **b
 
 #### Edit the source code in your IDE
 * For IntelliJ
-  * run ```gradle idea```
+  * run ```./gradlew idea```
   * in IntelliJ "File -> Open" : WhereHows/build.gradle
   * "File -> Project Structure -> Project -> Project language level" : 8
 * For Eclipse:
-  * run ```gradle eclipse```
+  * run ```./gradlew eclipse```
   * in Eclipse "File -> Import -> Gradle -> Gradle Project"
 
 # Set up your database
