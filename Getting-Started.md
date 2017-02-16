@@ -57,7 +57,7 @@ To connect to certain data sources to fetch metadata, you might need to download
 * Teradata JDBC
 <br>Download from https://downloads.teradata.com/download/connectivity/jdbc-driver and put tdgssconfig.jar and terajdbc4.jar into the **extralibs** directory
 * Oracle JDBC
-<br>(Not used yet.) Download `ojdbc7.jar` from http://www.oracle.com/technetwork/database/features/jdbc/default-2280470.html and put it into the **extralibs** directory
+<br>(Not used yet.) Download ojdbc7.jar from http://www.oracle.com/technetwork/database/features/jdbc/default-2280470.html and put it into the **extralibs** directory
 
 Reference the above third-party JAR files in the dependencies section inside **build.gradle**
 
