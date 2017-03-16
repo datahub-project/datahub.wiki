@@ -11,9 +11,10 @@ Currently, we support metadata collections over a few widely used systems. Here 
 |Type|System|WhereHows ETL Job Name|Comments|
 |---|---|---|---|
 |Dataset|Hadoop|HADOOP_DATASET_METADATA_ETL|support whitelist of datasets|
-||Teradata|TERADATA_DATASET_METADATA_ETL|all tables|
+| |Teradata|TERADATA_DATASET_METADATA_ETL|all tables|
+| |Oracle|ORACLE_DATASET_METADATA_ETL|all tables|
 |Execution|Azkaban|AZKABAN_EXECUTION_METADATA_ETL|multi-instance|
-||Oozie|OOZIE_EXECUTION_METADATA_ETL|multi-instance|
+| |Oozie|OOZIE_EXECUTION_METADATA_ETL|multi-instance|
 |Lineage|Azkaban|AZKABAN_LINEAGE_METADATA_ETL|multi-instance|
 
 <a name="step-by-step">
