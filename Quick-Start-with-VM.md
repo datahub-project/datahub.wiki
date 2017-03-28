@@ -8,7 +8,7 @@ And we run the WhereHows Service to collect metadata from these systems, so you 
 # Steps to exploring the WhereHows application
 1. Download and install the latest version of [VMware Player][vmplayer], for example VMware Player 12.0.
 
-2. Download the all partitions of image in [WhereHows][WhereHows]. (If you are in China, download from here [WhereHows china link] (http://pan.baidu.com/s/1qXi2XWg) )
+2. Download the all partitions of image in [WhereHows][WhereHows]. (If you are in China, download from here [WhereHows china link](http://pan.baidu.com/s/1qXi2XWg) )
 
 3. Extract by using ```7za e WhereHows-VM.7z.001```
 
