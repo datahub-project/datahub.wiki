@@ -7,7 +7,7 @@ List of properties in the wh_etl_job_property table that are required for the Hi
 |---|---|
 | hive.metastore.jdbc.url | hive metastore jdbc url|
 | hive.metastore.jdbc.driver | hive metastore jdbc driver |
-| hive.metstore.username | hive metastore user name |
+| hive.metastore.username | hive metastore user name |
 | hive.metastore.password | hive metastore password|
 | hive.schema_json_file | local file location to store the schema json file|
 | hive.schema_csv_file | local file location to store the schema csv file |
