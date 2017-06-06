@@ -4,6 +4,7 @@
 3. <a href="#config">Add Kafka Topics to Consume</a>
 
 <a name="introduction">
+
 # Introduction
 
 Apache Kafka is a distributed publish-subscribe messaging system. It can be used for metrics, tracking data, and intra-application queuing. WhereHows uses Kafka clients to listen and track the dataset ETL, schema and ownership related messages. The received Kafka messages give us near instant information about the events, updates and changes. This is different from the ETL jobs based information ingestion. ETL jobs are doing batch processing and are processed at pre-defined time of day. Kafka processing is done as soon as the Kafka client get one message.
@@ -13,6 +14,7 @@ There are some kafka processors for Gobblin emitted dataset ETL related events. 
 A developer can also use this guide to integrate Kafka and write customized processors as needed. 
 
 <a name="kafka">
+
 # Kafka Clients
 
 Before starting using Kafka, the introduction and documentation of Apache Kafka can be found here: http://kafka.apache.org/documentation.html#introduction
@@ -23,6 +25,7 @@ Based on the Kafka system setting, developer can choose the matching SchemaId ty
 [AbstractKafkaAvroSerDe.java](https://github.com/linkedin/WhereHows/blob/master/wherehows-common/src/main/java/wherehows/common/kafka/serializers/AbstractKafkaAvroSerDe.java)
 
 <a name="listen">
+
 # Listen to Kafka Messages
  
 Major Related Code: [KafkaConsumerMaster](https://github.com/linkedin/WhereHows/blob/master/backend-service/app/actors/KafkaConsumerMaster.java) [KafkaConsumerWorker](https://github.com/linkedin/WhereHows/blob/master/backend-service/app/actors/KafkaConsumerMaster.java)
@@ -30,6 +33,7 @@ Major Related Code: [KafkaConsumerMaster](https://github.com/linkedin/WhereHows/
 At startup, the KafkaConsumerMaster will initiate and check the field "kafka.consumer.etl.jobid=[]" in backend application.conf and then get the configuration of from database much like an ETL job. Then for each topic it will contact zookeeper to get the connection and start a KafkaConsumerWorker Akka actor to listen to the connection. Whenever a message is received by the worker, a topic-specific processor is invoked to process the message and writes the result to database or feed to other APIs.
 
 <a name="config">
+
 # Add Kafka Topics to Consume
 
 We are making progress in integrating more Kafka topics and processors into WhereHows. But each different use case may have different message format and require different processor. Developer can easily set up Kafka configurations and add new Kafka topics to consume. 
