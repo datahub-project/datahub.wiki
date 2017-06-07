@@ -101,6 +101,7 @@ GET /dataset?urn=teradata:///DWH_TMP/DUMMY4
 <a name="dataset-post" />
 
 ## Dataset POST API
+
 Post one dataset record into WhereHows metadata storage
 
 * **URL**
@@ -306,6 +307,7 @@ GET /lineage/job/exec/job?jobExecId=706130001
 <a name="lineage-post">
 
 ## Job Lineage POST API
+
 Post one job lineage records into WhereHows metadata storage
 
 * **URL**
@@ -512,7 +514,6 @@ GET /dependency/dataset?query={"dataset_uri":"feedimpressionevent_mp.feedimpress
 
 <a name="flow-owner">
 
-
 ## Flow Owner GET API
 Return owner information of a flow
 
@@ -624,6 +625,7 @@ GET /flow/schedule?flowPath=job-analytics:prod-bs-push-to-offline-cluster
 ```
 
 <a name="filename-get">
+
 ## Filename Pattern GET API
 Get all filename patterns
 
@@ -687,6 +689,7 @@ GET /pattern/filename
 ```
 
 <a name="filename-add">
+
 ## Filename Pattern POST API
 Add a new filename pattern
 
@@ -744,6 +747,7 @@ with request body:
 ```
 
 <a name="dataset-partition-pattern-get">
+
 ## Dataset Partition Pattern GET API
 Get all dataset partition patterns
 
@@ -846,6 +850,7 @@ GET /pattern/partition
 
 
 <a name="dataset-partition-pattern-add">
+
 ## Dataset Partition Pattern POST API
 Add a new dataset partition patterns
 
@@ -925,6 +930,7 @@ with request body:
 ```
 
 <a name="log-lineage-pattern-get">
+
 ## Log Lineage Pattern GET API
 Get all log lineage patterns
 
@@ -1055,6 +1061,7 @@ GET /pattern/lineage
 ```
 
 <a name="log-lineage-pattern-add">
+
 ## Log Lineage Pattern POST API
 Add a new lineage pattern
 
@@ -1158,6 +1165,7 @@ with request body:
 ```
 
 <a name="log-job-id-pattern-get">
+
 ## Log Job Id Pattern GET API
 Get all log job ID patterns
 
@@ -1217,6 +1225,7 @@ GET /pattern/jobid
 ```
 
 <a name="log-job-id-pattern-add">
+
 ## Log Job Id Pattern POST API
 Add a new log job ID pattern
 
@@ -1286,6 +1295,7 @@ with request body:
 ```
 
 <a name="cfg-app">
+
 ## Application GET API 1
 Get all applications information
 
@@ -1441,6 +1451,7 @@ GET /cfg/app/name?name=oozie-vm
 ```
 
 <a name="cfg-app-add">
+
 ## Application POST/PUT API
 Add or update an application
 
@@ -1540,6 +1551,7 @@ with request body:
 
 
 <a name="cfg-db">
+
 ## Database GET API 1
 Get all databases information
 
@@ -1638,6 +1650,7 @@ Get database information by database ID
 ```
 GET /cfg/db/id?id=10001
 ```
+
 ## Application GET API 3
 Get application information by application short connection string name
 * **URL**
@@ -1691,6 +1704,7 @@ GET /cfg/db/name?name=SAMPLE-TD
 ```
 
 <a name="cfg-db-add">
+
 ## Database POST/PUT API
 
 * **URL**
@@ -1791,7 +1805,8 @@ with request body:
 
 
 <a name="etl-job-get">
-##ETL Job GET API 1
+
+## ETL Job GET API 1
 Get all ETL jobs information
 
 * **URL**
@@ -1836,7 +1851,7 @@ Get all ETL jobs information
 GET /etls
 ```
 
-##ETL Job GET API 2
+## ETL Job GET API 2
 Return information about dataset by dataset ID or URN
 
 * **URL**
@@ -1889,7 +1904,8 @@ GET /etl?id=1
 ```
 
 <a name="etl-job-post">
-##ETL Job New Job POST API
+
+## ETL Job New Job POST API
 Submit a new scheduled ETL job
 
 * **URL**
@@ -1977,7 +1993,8 @@ with request body:
 ```
 
 <a name="etl-job-control">
-##ETL Job Control PUT API
+
+## ETL Job Control PUT API
 Deactivate a previous scheduled ETL job or reactivate a stopped ETL job or delete an ETL job
 
 * **URL**
@@ -2039,7 +2056,8 @@ with request body:
 ```
 
 <a name="etl-job-schedule">
-##ETL Job Schedule Update PUT API
+
+## ETL Job Schedule Update PUT API
 Update an ETL job schedule
 
 * **URL**
@@ -2092,7 +2110,8 @@ curl -H "Content-Type: application/json" -d '{"wh_etl_job_name":"OOZIE_EXECUTION
 
 
 <a name="etl-job-property">
-##ETL Job Property Update PUT API
+
+## ETL Job Property Update PUT API
 Update a job property
 
 * **URL**
