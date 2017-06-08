@@ -71,6 +71,7 @@ As the project is under active development, there are always new changes and bug
 
 
 <a name="check-VM" />
+
 # Appendix: Check all service running on VM correctly
 To make sure all the Hadoop services are running, refer to /root/bin/enable-all-hadoop-service.sh
 
