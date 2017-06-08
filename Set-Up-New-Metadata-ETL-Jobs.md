@@ -18,6 +18,7 @@ Currently, we support metadata collections over a few widely used systems. Here 
 |Lineage|Azkaban|AZKABAN_LINEAGE_METADATA_ETL|multi-instance|
 
 <a name="step-by-step">
+
 # Step-by-Step Instructions
 
 #### 1. Add the Application/Database.
