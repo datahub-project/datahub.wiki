@@ -54,7 +54,7 @@
 ### Datasets By URN
 ##### Accepted Query Params
 | Name | Function | Default | Required |
-|:--|---|---|:--:|
+|:---|---|---|:---:|
 | size | Page Size | 10 | Y |
 | page | Page | 1 | Y |
 | urn | URN to search |  | Y |
