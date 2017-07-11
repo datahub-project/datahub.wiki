@@ -334,7 +334,7 @@ Post one job lineage records into WhereHows metadata storage
   "flow_path" : "test_post:test_lineage",
   "lineages" : [
        {
-        "database_id" : 1000,
+        "db_id" : 1000,
         "abstracted_object_name" : "/data/test-lineage-source",
         "full_object_name" : "hdfs:///cluster:port/data/test-lineage-source/1444111922033-PT-262022594",
         "storage_type" : "hdfs",
@@ -350,7 +350,7 @@ Post one job lineage records into WhereHows metadata storage
         "update_count" :  0
        },
        {
-        "database_id" : 490,
+        "db_id" : 490,
         "abstracted_object_name" : "data/databases/abc/source1",
         "full_object_name" : "hdfs:///cluster:port/data/databases/abc/source1/2015090822",
         "storage_type" : "hdfs",
@@ -366,7 +366,7 @@ Post one job lineage records into WhereHows metadata storage
         "update_count" :  0
        },
        {
-         "database_id" : 1000,
+         "db_id" : 1000,
          "abstracted_object_name" : "/data/test-lineage-target",
          "full_object_name" : "hdfs:///cluster/data/test-lineage-target/20150909",
          "storage_type" : "hdfs",
