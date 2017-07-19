@@ -14,7 +14,7 @@
 * [Integration Guide](Integration-Guide)
 * [Kafka Integration Guide](Kafka-Integration-Guide)
 * [Coding Guidelines](Coding-Guidelines)
-* [Contributing](Contributing)
+* [Contributing](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/contributing.md)
 
 ### Metadata ETL Types
 * [HDFS Dataset](Hdfs-Dataset)
