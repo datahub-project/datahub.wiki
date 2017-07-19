@@ -1,3 +1,6 @@
+> This doc is for older versions of WhereHows. Please refer to [this](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/getting-started.md) for the latest version.
+
+
 1. [External Systems](#external-systems)
 2. [Preparation](#preparation)
 3. [Set up database](#set-up-your-database)
