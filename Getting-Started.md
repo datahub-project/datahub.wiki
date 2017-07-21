@@ -1,4 +1,4 @@
-> This doc is for older versions of WhereHows. Please refer to [this](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/getting-started.md) for the latest version.
+> This doc is for older versions (v0.2.1 and before) of WhereHows. Please refer to [this](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/getting-started.md) for the latest version.
 
 
 1. [External Systems](#external-systems)
