@@ -1,6 +1,6 @@
 * [Home](Home)
 * [Quick Start with VM](Quick-Start-With-VM)
-* [Use Cases](Use-Cases)
+* [Use Cases](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/use-cases.md)
 * [Architecture](Architecture)
 
 ### User Guide
