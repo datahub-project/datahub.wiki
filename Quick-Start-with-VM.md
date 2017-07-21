@@ -1,3 +1,4 @@
+> We're in the process of replacing the VM with docker images. Stay tuned!
 
 For the ease of exploring the features of WhereHows, we prepared a VM image based on [Cloudera Quick Start VM for CDH 5.4.x](#http://www.cloudera.com/content/cloudera/en/downloads/quickstart_vms/cdh-5-4-x.html).
 
