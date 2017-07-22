@@ -1,7 +1,7 @@
 * [Home](Home)
 * [Quick Start with VM](Quick-Start-With-VM)
 * [Use Cases](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/use-cases.md)
-* [Architecture](Architecture)
+* [Architecture](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/architecture.md)
 
 ### User Guide
 * [Getting Started](Getting-Started)
