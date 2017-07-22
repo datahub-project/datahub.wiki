@@ -1,3 +1,5 @@
+> The info here is for an older version of WhereHows and is no longer update to date.
+
 This document explain how to use the WhereHows UI
 ## Login
 [[media/ui/login.png]]
