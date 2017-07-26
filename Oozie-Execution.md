@@ -1,3 +1,5 @@
+> This doc is for older versions (v0.2.1 and before) of WhereHows. Please refer to [this](https://github.com/linkedin/WhereHows/blob/master/wherehows-etl/README.md) for the latest version.
+
 Collect Oozie execution information, including workflow/coordinate jobs/actions dags, executions, owners and schedules.
 
 ## Configuration
