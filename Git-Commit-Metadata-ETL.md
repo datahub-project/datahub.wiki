@@ -1,3 +1,5 @@
+> This doc is for older versions (v0.2.1 and before) of WhereHows. Please refer to [this](https://github.com/linkedin/WhereHows/blob/master/wherehows-etl/README.md) for the latest version.
+
 This is an optional feature.
 
 Source file revision history is quite useful for tracking and determining ownership for jobs/datasets. We will fetch the commit information at the file level for specified projects/repositories in Git.
