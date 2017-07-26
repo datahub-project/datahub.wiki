@@ -1,3 +1,5 @@
+> This doc is for older versions (v0.2.1 and before) of WhereHows. Please refer to [this](https://github.com/linkedin/WhereHows/blob/master/wherehows-etl/README.md) for the latest version.
+
 WhereHows is listening to several Kafka topics for Gobblin jobs emitted messages. Those message contains instant information about the ETL jobs and the impacted datasets. For example, when a dataset is updated or when a snapshot is published.
 
 WhereHows is currently listening to three GobblinTrackingEvent related topics. Each Gobblin Kafka event has similar schema:
