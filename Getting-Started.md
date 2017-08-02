@@ -180,7 +180,7 @@ UI services is a standard play web application, reference [play documentation](h
 If user wants to use Elasticsearch as search engine, please add below properties into application configuration file.
 
 ```bash
-search.engine = "default"
+search.engine = "elasticsearch"
 elasticsearch.dataset.url = "$YOUR_DATASET_INDEX_URL"
 elasticsearch.flow.url = "$YOUR_FLOW_INDEX_URL"
 ```
