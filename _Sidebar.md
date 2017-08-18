@@ -13,7 +13,7 @@
 ### Developer Guide
 * [Integration Guide](Integration-Guide)
 * [Kafka Integration Guide](Kafka-Integration-Guide)
-* [Coding Guidelines](Coding-Guidelines)
+* [Coding Guidelines](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/coding-guidelines.md)
 * [Contributing](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/contributing.md)
 
 ### Metadata ETL Types
