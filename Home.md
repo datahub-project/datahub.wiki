@@ -12,7 +12,7 @@ How to configure your environment to get started:
 [Getting-Started](Getting-Started)
 
 An introduction to the entire system: 
-[Architecture](Architecture)
+[Architecture](https://github.com/linkedin/WhereHows/blob/master/wherehows-docs/architecture.md)
 
 # How
 login page
