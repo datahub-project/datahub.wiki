@@ -1726,11 +1726,11 @@ or
 | -----|-----| -----|:----:|
 | db_id | User assigned a unique application ID |  | Y |
 | db_code | Database code |  | Y |
-| db_type_id | Database type (deprecated) | 0 | N |
+| primary_dataset_type | Database type  | null | N |
 | description | Description of this database | | Y |
 | cluster_size | Size of the cluster  | 0 | N |
 | short_connection_string | unique short connection string |  | Y |
-| associated_data_centers | Number of associated data centers | 0 | N |
+| associated_dc_num | Number of associated data centers | 0 | N |
 | replication_role | MASTER or SLAVE or BOTH or Primary | null | N |
 | uri | URI of the application | null | N |
 
@@ -1739,10 +1739,10 @@ or
     {
       "db_id": 10001,
       "db_code": "SAMPLETD",
-      "db_type_id": 0,
+      "primary_dataset_type": null,
       "description": "TERADATA VM",
       "cluster_size": 22,
-      "associated_data_centers": 1,
+      "associated_dc_num": 1,
       "replication_role": "MASTER",
       "uri": "Teradata://sample-td",
       "short_connection_string": "SAMPLE-TD"
