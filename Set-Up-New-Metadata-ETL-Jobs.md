@@ -2,7 +2,7 @@
 
 As metadata ETL jobs highly depend on the source systems' data models, and the difference between various models sometimes is significant, most ETL parts have to be rewritten to use in new source systems. In our design, we try to minimize any work that needs to be done for integrating a new system.
 
-This document provides step-by-step instructions for how you can integrate a new source system into WhereHows. There are several build-in ETL types, which only require that you configure connections and the running environment information, then you can get started. You can also push the data through the API or even create new ETL job types (refer to the [Integration Guide](#Integration-Guide)) as they needed.
+This document provides step-by-step instructions for how you can integrate a new source system into WhereHows. There are several build-in ETL types, which only require that you configure connections and the running environment information, then you can get started. You can also push the data through the API or even create new ETL job types (refer to the [Integration Guide](https://github.com/linkedin/WhereHows/wiki/Integration-Guide)) as they needed.
 
 # Built-In Metadata ETL Types
 
